@@ -1,0 +1,30 @@
+{
+ "config": "raft",
+ "pattern": "radical",
+ "cluster_mode": "raft",
+ "ET_ms": 1000,
+ "HB_ms": 100,
+ "schedule": [
+  [
+   0,
+   50
+  ],
+  [
+   60,
+   500
+  ],
+  [
+   120,
+   50
+  ]
+ ],
+ "total_s": 240,
+ "netem": "RTT/2 per node, all 5 nodes",
+ "aborted": null,
+ "power_check": "enabled",
+ "ac_line_status_at_start": 1,
+ "t0_host": 1797867663.3380315,
+ "clock_offset_s": 0.3959507942199707,
+ "leader_at_t0": "n1",
+ "finished_utc": "2026-12-21T15:45:06.601018+00:00"
+}

@@ -1,0 +1,4 @@
+step,rtt_ms,netem_ms,t_planned_s,t_applied_s,ok
+0,50,25.0,0,0.0,True
+1,500,250.0,60,60.502,True
+2,50,25.0,120,120.567,True

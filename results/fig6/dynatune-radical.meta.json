@@ -1,0 +1,30 @@
+{
+ "config": "dynatune",
+ "pattern": "radical",
+ "cluster_mode": "dynatune",
+ "ET_ms": 1000,
+ "HB_ms": 100,
+ "schedule": [
+  [
+   0,
+   50
+  ],
+  [
+   60,
+   500
+  ],
+  [
+   120,
+   50
+  ]
+ ],
+ "total_s": 240,
+ "netem": "RTT/2 per node, all 5 nodes",
+ "aborted": null,
+ "power_check": "enabled",
+ "ac_line_status_at_start": 1,
+ "t0_host": 1797848535.1655276,
+ "clock_offset_s": 0.04991888999938965,
+ "leader_at_t0": "n4",
+ "finished_utc": "2026-12-21T10:26:38.644991+00:00"
+}

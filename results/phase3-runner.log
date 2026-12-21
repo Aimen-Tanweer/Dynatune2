@@ -1,0 +1,76 @@
+2026-12-21T14:35:37Z fig6 dynatune-radical: already complete, skipping
+2026-12-21T14:35:38Z fig6 dynatune-gradual: start (attempt 1)
+2026-12-21T15:09:44Z fig6 dynatune-gradual: exit 0
+2026-12-21T15:09:44Z fig6 raft-gradual: start (attempt 1)
+2026-12-21T15:40:56Z fig6 raft-gradual: exit 0
+2026-12-21T15:40:56Z fig6 raft-radical: start (attempt 1)
+2026-12-21T15:45:06Z fig6 raft-radical: exit 0
+2026-12-21T15:45:07Z fig6 raft-low-gradual: start (attempt 1)
+2026-12-21T16:16:24Z fig6 raft-low-gradual: exit 0
+2026-12-21T16:16:25Z fig6 raft-low-radical: start (attempt 1)
+2026-12-21T16:20:39Z fig6 raft-low-radical: exit 0
+wrote results/fig6/fig6a_gradual.png/.pdf
+wrote results/fig6/fig6b_radical.png/.pdf
+dynatune | gradual | false_detections_precandidate | 0
+dynatune | gradual | elections_candidate_terms | 0
+dynatune | gradual | leader_changes | 1
+dynatune | gradual | ots_intervals | 1
+dynatune | gradual | ots_total_s | 0.01
+dynatune | gradual | rt_third_median_at_rtt50_ms | 414.0
+dynatune | gradual | rt_third_median_at_rtt60_ms | 367.0
+dynatune | gradual | rt_third_median_at_rtt70_ms | 426.5
+dynatune | gradual | rt_third_median_at_rtt80_ms | 534.0
+dynatune | gradual | rt_third_median_at_rtt90_ms | 364.0
+dynatune | gradual | rt_third_median_at_rtt100_ms | 551.0
+dynatune | gradual | rt_third_median_at_rtt110_ms | 505.5
+dynatune | gradual | rt_third_median_at_rtt120_ms | 407.0
+dynatune | gradual | rt_third_median_at_rtt130_ms | 642.0
+dynatune | gradual | rt_third_median_at_rtt140_ms | 655.5
+dynatune | gradual | rt_third_median_at_rtt150_ms | 656.5
+dynatune | gradual | rt_third_median_at_rtt160_ms | 758.5
+dynatune | gradual | rt_third_median_at_rtt170_ms | 600.5
+dynatune | gradual | rt_third_median_at_rtt180_ms | 762.5
+dynatune | gradual | rt_third_median_at_rtt190_ms | 765.0
+dynatune | gradual | rt_third_median_at_rtt200_ms | 680.0
+dynatune | gradual | aborted | None
+raft | gradual | false_detections_precandidate | 0
+raft | gradual | elections_candidate_terms | 0
+raft | gradual | leader_changes | 0
+raft | gradual | ots_intervals | 0
+raft | gradual | ots_total_s | 0
+raft | gradual | aborted | None
+raft-low | gradual | false_detections_precandidate | 17933
+raft-low | gradual | elections_candidate_terms | 2796
+raft-low | gradual | leader_changes | 388
+raft-low | gradual | ots_intervals | 362
+raft-low | gradual | ots_total_s | 690.978
+raft-low | gradual | aborted | None
+dynatune | radical | false_detections_precandidate | 5
+dynatune | radical | elections_candidate_terms | 0
+dynatune | radical | leader_changes | 0
+dynatune | radical | ots_intervals | 0
+dynatune | radical | ots_total_s | 0
+dynatune | radical | rt_third_median_at_rtt50_ms | 190.0
+dynatune | radical | rt_third_median_at_rtt500_ms | 1158.5
+dynatune | radical | reconvergence_after_drop_s (<=1.2x median of t=30-60s, held 10 s) | 87.0
+dynatune | radical | aborted | None
+raft | radical | false_detections_precandidate | 0
+raft | radical | elections_candidate_terms | 0
+raft | radical | leader_changes | 0
+raft | radical | ots_intervals | 0
+raft | radical | ots_total_s | 0
+raft | radical | aborted | None
+raft-low | radical | false_detections_precandidate | 1762
+raft-low | radical | elections_candidate_terms | 195
+raft-low | radical | leader_changes | 1
+raft-low | radical | ots_intervals | 1
+raft-low | radical | ots_total_s | 60.411
+raft-low | radical | aborted | None
+2026-12-21T16:20:48Z fig5 raft: start (attempt 1)
+2026-12-21T16:55:37Z fig5 raft: exit 0
+2026-12-21T16:55:37Z fig5 dynatune: start (attempt 1)
+2026-12-21T17:33:59Z fig5 dynatune: exit 0
+Raft: peak mean throughput 2349 req/s at offered 9000 req/s (latency 413 ms)
+Dynatune: peak mean throughput 2339 req/s at offered 16000 req/s (latency 423 ms)
+wrote results/fig5/fig5.png/.pdf and summary.csv
+2026-12-21T17:34:02Z phase 3 sequence done
