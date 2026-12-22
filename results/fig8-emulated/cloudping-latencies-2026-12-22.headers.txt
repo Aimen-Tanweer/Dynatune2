@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+content-type: application/json
+date: Tue, 22 Dec 2026 12:12:02 GMT
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-envoy-upstream-service-time: 1431
+server: envoy
+transfer-encoding: chunked
+

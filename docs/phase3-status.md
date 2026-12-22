@@ -1,22 +1,25 @@
 # Phase 3 status (Fig 5 and Fig 6)
 
-Reproduction of Dynatune (arXiv 2507.15154v2), Phase 3: Fig 6 (delay sweep, no client load) and Fig 5 (peak throughput at RTT 100 ms). Deviation numbers refer to [deviations.md](deviations.md). Status as of 2026-12-21.
+Reproduction of Dynatune (arXiv 2507.15154v2), Phase 3: Fig 6 (delay sweep, no client load) and Fig 5 (peak throughput at RTT 100 ms). Deviation numbers refer to [deviations.md](deviations.md). Status as of 2026-12-22. **Fig 6 is complete: 6/6 runs valid.**
 
 ## Done and valid
 
 | Item | Files | Notes |
 |---|---|---|
 | Fig 6 Dynatune radical | `results/fig6/dynatune-radical.*`, `raw/dynatune-radical-n1..5.log.gz` | Pilot run on AC. Passes the clock acceptance rule (11 negative RTT samples, largest clock step 0.379 s). 5 pre-candidate false detections, 0 elections, 0 OTS, re-convergence 87 s (paper: about 70 s). Small bumps at t = 16, 46, 224 s from clock steps (deviation 13). |
+| Fig 6 Dynatune gradual | `results/fig6/dynatune-gradual.*`, `raw/dynatune-gradual-n1..5.log.gz` | Rerun 2026-12-22 (t0 12:27:22Z), after systemd-timesyncd was disabled in both Ubuntu WSL distros (deviation 13, `docs/phase4-status.md`). Three probes passed beforehand (max backward 0.097 / 0.181 / 0.061 s). `rtt_check`: 0 negative of 70,992 RTT samples, no clock step → ACCEPT. 2 pre-candidate false detections, 0 elections, 0 OTS. Third-smallest timeout median 104 ms at RTT 50, 351 ms at RTT 200. |
 | Fig 6 Raft gradual and radical | `results/fig6/raft-{gradual,radical}.*` + raw logs | 0 elections, 0 OTS in both. The timeout curve is not observable for etcd-raft (deviation 9); the plot shows the dashed [Et, 2Et) range. |
 | Fig 6 Raft-Low gradual and radical | `results/fig6/raft-low-{gradual,radical}.*` + raw logs | Gradual: 362 OTS intervals totalling 691 s, at about t = 570–1290 s. Radical: one 60.4 s OTS during the 500 ms phase (paper: 60–120 s). |
-| Fig 6 plots and summary | `results/fig6/fig6a_gradual.{png,pdf}`, `fig6b_radical.{png,pdf}`, `summary.csv` | Fig 6a's Dynatune panel shows "no data" (see below). |
+| Fig 6 plots and summary | `results/fig6/fig6a_gradual.{png,pdf}`, `fig6b_radical.{png,pdf}`, `summary.csv` | Re-plotted 2026-12-22 with the accepted Dynatune gradual run; Fig 6a's Dynatune panel tracks RTT. |
 | Fig 5, Raft and Dynatune ×10 | `results/fig5/{raft,dynatune}.csv`, `fig5.{png,pdf}`, `summary.csv` | Mean of per-rep peaks: Raft 2434 ± 158, Dynatune 2142 ± 168 req/s (paper: 10541 / 10945). Latency at 1000 req/s: 213 / 249 ms (paper floor: about 185 ms). Causes in deviations 3 and 10. |
 
 ## Missing
 
-- **Fig 6 Dynatune gradual.** The run that completed was rejected: Docker VM clock steps produced 207 negative RTT samples (deviation 13). It is kept for reference in `results/fig6/_partial/` (data files and `raw/`). Three later 100 s clock probes on AC, after a WSL2 and Docker Desktop restart, all failed the gate (backward steps of 0.80–1.06 s), so it was not rerun.
+- Nothing for Fig 6. The first Dynatune gradual run (rejected: 207 negative RTT samples from Docker VM clock steps, deviation 13) is kept for reference in `results/fig6/_partial/` (data files and `raw/`); it was replaced by the accepted rerun above.
 
 ## Retry procedure for Dynatune gradual
+
+Used for the accepted 2026-12-22 rerun; kept for reproducibility.
 
 Run from the repo root in Git Bash, on AC power (`delay_sweep.py` aborts if PowerLineStatus leaves Online). Make sure no other run is using n1–n5 or dtnet.
 

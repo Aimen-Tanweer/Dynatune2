@@ -1,0 +1,43 @@
+{
+ "method": "dynatune",
+ "schedule_name": "pilot",
+ "log_level": "debug",
+ "loss_schedule": [
+  [
+   0,
+   0
+  ],
+  [
+   60,
+   15
+  ],
+  [
+   120,
+   30
+  ]
+ ],
+ "total_s": 180,
+ "schedule": [
+  [
+   0,
+   200
+  ]
+ ],
+ "netem": "delay 100ms loss p% on every node's eth0 egress",
+ "warmup_s": 30,
+ "cpus_per_container": 0.7,
+ "heartbeat_k_flag": 10,
+ "aborted": null,
+ "ac_line_status_at_start": 1,
+ "member_ids": {
+  "6169974699323008443": "n2",
+  "14438140119470093538": "n4",
+  "14463084045630027246": "n3",
+  "16133118550452906467": "n5",
+  "18011852095094333292": "n1"
+ },
+ "t0_host": 1797944783.0507293,
+ "clock_offset_s": -0.03396439552307129,
+ "leader_at_t0": "n2",
+ "finished_utc": "2026-12-22T13:09:55.918160+00:00"
+}
