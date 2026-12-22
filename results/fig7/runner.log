@@ -1,0 +1,387 @@
+2026-12-22T13:56:02Z dynatune: clock probe
+samples=38 offset first=+0.063s last=+0.047s drift=-0.017% max|jump|=0.031s backward steps>0.05s=[] max backward=0.029s ; FAIL if any backward step > 0.4s
+PROBE PASS
+2026-12-22T13:57:43Z dynatune: start (dynatune full)
+dynatune/full t=0s loss=0% leader=n1 term=2 h={'n4': 158, 'n3': 177, 'n5': 117, 'n2': 142}
+dynatune/full t=30s loss=0% leader=n1 term=2 h={'n4': 169, 'n3': 181, 'n5': 184, 'n2': 157}
+dynatune/full t=60s loss=0% leader=n1 term=2 h={'n4': 207, 'n3': 152, 'n5': 117, 'n2': 154}
+dynatune/full t=90s loss=0% leader=n1 term=2 h={'n4': 147, 'n3': 189, 'n5': 192, 'n2': 175}
+dynatune/full t=120s loss=0% leader=n1 term=2 h={'n4': 151, 'n3': 126, 'n5': 187, 'n2': 138}
+dynatune/full t=150s loss=0% leader=n1 term=2 h={'n4': 175, 'n3': 144, 'n5': 146, 'n2': 129}
+dynatune/full t=180s loss=5% leader=n1 term=2 h={'n4': 125, 'n3': 148, 'n5': 172, 'n2': 182}
+dynatune/full t=210s loss=5% leader=n1 term=2 h={'n4': 122, 'n3': 105, 'n5': 59, 'n2': 126}
+dynatune/full t=240s loss=5% leader=n1 term=2 h={'n4': 124, 'n3': 125, 'n5': 88, 'n2': 61}
+dynatune/full t=270s loss=5% leader=n1 term=2 h={'n4': 63, 'n3': 68, 'n5': 56, 'n2': 75}
+dynatune/full t=300s loss=5% leader=n1 term=2 h={'n4': 125, 'n3': 64, 'n5': 73, 'n2': 86}
+dynatune/full t=330s loss=5% leader=n1 term=2 h={'n4': 82, 'n3': 85, 'n5': 86, 'n2': 96}
+dynatune/full t=360s loss=10% leader=n1 term=2 h={'n4': 100, 'n3': 93, 'n5': 114, 'n2': 73}
+dynatune/full t=390s loss=10% leader=n1 term=2 h={'n4': 66, 'n3': 94, 'n5': 73, 'n2': 103}
+dynatune/full t=420s loss=10% leader=n1 term=2 h={'n4': 63, 'n3': 69, 'n5': 57, 'n2': 100}
+dynatune/full t=450s loss=10% leader=n1 term=2 h={'n4': 75, 'n3': 70, 'n5': 47, 'n2': 48}
+dynatune/full t=480s loss=10% leader=n1 term=2 h={'n4': 99, 'n3': 99, 'n5': 62, 'n2': 62}
+dynatune/full t=510s loss=10% leader=n1 term=2 h={'n4': 61, 'n3': 97, 'n5': 146, 'n2': 96}
+dynatune/full t=540s loss=15% leader=n1 term=2 h={'n4': 47, 'n3': 91, 'n5': 57, 'n2': 57}
+dynatune/full t=570s loss=15% leader=n1 term=2 h={'n4': 76, 'n3': 54, 'n5': 71, 'n2': 67}
+dynatune/full t=600s loss=15% leader=n1 term=2 h={'n4': 66, 'n3': 37, 'n5': 48, 'n2': 46}
+dynatune/full t=630s loss=15% leader=n1 term=2 h={'n4': 46, 'n3': 47, 'n5': 55, 'n2': 63}
+dynatune/full t=660s loss=15% leader=n1 term=2 h={'n4': 77, 'n3': 54, 'n5': 68, 'n2': 81}
+dynatune/full t=690s loss=15% leader=n1 term=2 h={'n4': 67, 'n3': 82, 'n5': 47, 'n2': 87}
+dynatune/full t=720s loss=20% leader=n1 term=2 h={'n4': 62, 'n3': 72, 'n5': 61, 'n2': 66}
+dynatune/full t=750s loss=20% leader=n1 term=2 h={'n4': 56, 'n3': 47, 'n5': 60, 'n2': 64}
+dynatune/full t=780s loss=20% leader=n1 term=2 h={'n4': 70, 'n3': 55, 'n5': 80, 'n2': 46}
+dynatune/full t=810s loss=20% leader=n1 term=2 h={'n4': 64, 'n3': 68, 'n5': 51, 'n2': 60}
+dynatune/full t=840s loss=20% leader=n1 term=2 h={'n4': 63, 'n3': 71, 'n5': 48, 'n2': 42}
+dynatune/full t=870s loss=20% leader=n1 term=2 h={'n4': 39, 'n3': 69, 'n5': 55, 'n2': 44}
+dynatune/full t=900s loss=25% leader=n1 term=2 h={'n4': 43, 'n3': 52, 'n5': 57, 'n2': 61}
+dynatune/full t=930s loss=25% leader=n1 term=2 h={'n4': 65, 'n3': 78, 'n5': 62, 'n2': 48}
+dynatune/full t=960s loss=25% leader=n1 term=2 h={'n4': 63, 'n3': 79, 'n5': 41, 'n2': 44}
+dynatune/full t=990s loss=25% leader=n1 term=2 h={'n4': 69, 'n3': 41, 'n5': 59, 'n2': 37}
+dynatune/full t=1020s loss=25% leader=n1 term=2 h={'n4': 43, 'n3': 51, 'n5': 54, 'n2': 63}
+dynatune/full t=1050s loss=25% leader=n1 term=2 h={'n4': 62, 'n3': 52, 'n5': 59, 'n2': 57}
+dynatune/full t=1080s loss=30% leader=n1 term=2 h={'n4': 37, 'n3': 71, 'n5': 54, 'n2': 39}
+dynatune/full t=1110s loss=30% leader=n1 term=2 h={'n4': 43, 'n3': 61, 'n5': 41, 'n2': 32}
+dynatune/full t=1140s loss=30% leader=n1 term=2 h={'n4': 59, 'n3': 52, 'n5': 41, 'n2': 29}
+dynatune/full t=1170s loss=30% leader=n1 term=2 h={'n4': 54, 'n3': 42, 'n5': 34, 'n2': 51}
+dynatune/full t=1200s loss=30% leader=n1 term=2 h={'n4': 29, 'n3': 64, 'n5': 59, 'n2': 53}
+dynatune/full t=1230s loss=30% leader=n1 term=2 h={'n4': 73, 'n3': 45, 'n5': 44, 'n2': 64}
+dynatune/full t=1260s loss=25% leader=n1 term=2 h={'n4': 49, 'n3': 43, 'n5': 56, 'n2': 57}
+dynatune/full t=1290s loss=25% leader=n1 term=2 h={'n4': 60, 'n3': 52, 'n5': 65, 'n2': 47}
+dynatune/full t=1320s loss=25% leader=n1 term=2 h={'n4': 50, 'n3': 59, 'n5': 57, 'n2': 60}
+dynatune/full t=1350s loss=25% leader=n1 term=2 h={'n4': 48, 'n3': 47, 'n5': 61, 'n2': 35}
+dynatune/full t=1380s loss=25% leader=n1 term=2 h={'n4': 57, 'n3': 39, 'n5': 50, 'n2': 55}
+dynatune/full t=1410s loss=25% leader=n1 term=2 h={'n4': 44, 'n3': 46, 'n5': 61, 'n2': 50}
+dynatune/full t=1440s loss=20% leader=n1 term=2 h={'n4': 50, 'n3': 33, 'n5': 50, 'n2': 61}
+dynatune/full t=1470s loss=20% leader=n1 term=2 h={'n4': 52, 'n3': 46, 'n5': 35, 'n2': 68}
+dynatune/full t=1500s loss=20% leader=n1 term=2 h={'n4': 80, 'n3': 70, 'n5': 66, 'n2': 86}
+dynatune/full t=1530s loss=20% leader=n1 term=2 h={'n4': 73, 'n3': 49, 'n5': 38, 'n2': 40}
+dynatune/full t=1560s loss=20% leader=n1 term=2 h={'n4': 40, 'n3': 47, 'n5': 51, 'n2': 37}
+dynatune/full t=1590s loss=20% leader=n1 term=2 h={'n4': 50, 'n3': 63, 'n5': 63, 'n2': 41}
+dynatune/full t=1620s loss=15% leader=n1 term=2 h={'n4': 52, 'n3': 49, 'n5': 71, 'n2': 61}
+dynatune/full t=1650s loss=15% leader=n1 term=2 h={'n4': 64, 'n3': 40, 'n5': 57, 'n2': 45}
+dynatune/full t=1680s loss=15% leader=n1 term=2 h={'n4': 73, 'n3': 91, 'n5': 55, 'n2': 80}
+dynatune/full t=1710s loss=15% leader=n1 term=2 h={'n4': 99, 'n3': 62, 'n5': 48, 'n2': 50}
+dynatune/full t=1740s loss=15% leader=n1 term=2 h={'n4': 77, 'n3': 55, 'n5': 92, 'n2': 98}
+dynatune/full t=1770s loss=15% leader=n1 term=2 h={'n4': 101, 'n3': 95, 'n5': 59, 'n2': 114}
+dynatune/full t=1800s loss=10% leader=n1 term=2 h={'n4': 117, 'n3': 66, 'n5': 118, 'n2': 86}
+dynatune/full t=1830s loss=10% leader=n1 term=2 h={'n4': 76, 'n3': 129, 'n5': 86, 'n2': 89}
+dynatune/full t=1860s loss=10% leader=n1 term=2 h={'n4': 88, 'n3': 103, 'n5': 103, 'n2': 51}
+dynatune/full t=1890s loss=10% leader=n1 term=2 h={'n4': 72, 'n3': 79, 'n5': 89, 'n2': 90}
+dynatune/full t=1920s loss=10% leader=n1 term=2 h={'n4': 79, 'n3': 102, 'n5': 93, 'n2': 113}
+dynatune/full t=1950s loss=10% leader=n1 term=2 h={'n4': 83, 'n3': 87, 'n5': 63, 'n2': 102}
+dynatune/full t=1980s loss=5% leader=n1 term=2 h={'n4': 76, 'n3': 96, 'n5': 98, 'n2': 52}
+dynatune/full t=2010s loss=5% leader=n1 term=2 h={'n4': 74, 'n3': 113, 'n5': 107, 'n2': 128}
+dynatune/full t=2040s loss=5% leader=n1 term=2 h={'n4': 60, 'n3': 93, 'n5': 86, 'n2': 104}
+dynatune/full t=2070s loss=5% leader=n1 term=2 h={'n4': 62, 'n3': 73, 'n5': 78, 'n2': 80}
+dynatune/full t=2100s loss=5% leader=n1 term=2 h={'n4': 82, 'n3': 105, 'n5': 78, 'n2': 55}
+dynatune/full t=2130s loss=5% leader=n1 term=2 h={'n4': 90, 'n3': 88, 'n5': 84, 'n2': 81}
+dynatune/full t=2160s loss=0% leader=n1 term=2 h={'n4': 98, 'n3': 113, 'n5': 66, 'n2': 97}
+dynatune/full t=2190s loss=0% leader=n1 term=2 h={'n4': 130, 'n3': 157, 'n5': 125, 'n2': 130}
+dynatune/full t=2220s loss=0% leader=n1 term=2 h={'n4': 189, 'n3': 136, 'n5': 171, 'n2': 165}
+dynatune/full t=2250s loss=0% leader=n1 term=2 h={'n4': 135, 'n3': 170, 'n5': 130, 'n2': 135}
+dynatune/full t=2280s loss=0% leader=n1 term=2 h={'n4': 139, 'n3': 183, 'n5': 198, 'n2': 169}
+dynatune/full t=2310s loss=0% leader=n1 term=2 h={'n4': 210, 'n3': 221, 'n5': 171, 'n2': 156}
+dynatune/full t=2340s loss=0% leader=n1 term=2 h={'n4': 212, 'n3': 167, 'n5': 188, 'n2': 176}
+2026-12-22T14:41:33Z dynatune: loss_sweep exit 0
+=== dynatune: samples=763 span=1..2385s, gated window 9.868000000000002..2379.868s (warm-up + run) covered=True gaps>10s=[]
+    in window, backward steps >0.05 s (t_s, step_s, exec_rtt_s): [(46.4, -0.058, 0.43), (63.6, -0.103, 0.51), (78.2, -0.108, 0.62), (93.3, -0.195, 0.73), (108.4, -0.143, 0.79), (120.7, -0.134, 0.76), (132.8, -0.057, 0.79), (144.6, -0.109, 0.6), (153.5, -0.1, 0.5), (159.5, -0.139, 0.59), (168.3, -0.055, 0.5), (174.3, -0.111, 0.67), (183.8, -0.363, 1.07), (199.5, -0.16, 0.81), (208.5, -0.072, 0.59)] ...  max backward=1.605s
+    outside window (not gated): [(3.6, -0.07, 0.34)]
+    CLOCK REJECT dynatune (need coverage, no gap, max backward <= 0.4 s in window, not aborted)
+=== dynatune (t0 container 2026-12-22T13:58:23.178876Z)
+ n1: samples=0 negative=0 implausible_high(>2*RTT+50ms)=0 log_clock_steps_back(>50ms)=5
+     steps (t_s, back_s): [(190.2, 0.103), (785.6, 0.057), (816.8, 0.091), (934.6, 0.279), (1221.6, 0.068)]
+ n2: samples=16431 negative=0 implausible_high(>2*RTT+50ms)=0 log_clock_steps_back(>50ms)=4
+     steps (t_s, back_s): [(341.5, 0.09), (1690.6, 0.053), (1797.7, 0.059), (1830.5, 0.219)]
+ n3: samples=16538 negative=0 implausible_high(>2*RTT+50ms)=0 log_clock_steps_back(>50ms)=4
+     steps (t_s, back_s): [(906.0, 0.1), (1815.1, 0.066), (1830.1, 0.119), (2085.6, 0.051)]
+ n4: samples=16612 negative=0 implausible_high(>2*RTT+50ms)=0 log_clock_steps_back(>50ms)=2
+     steps (t_s, back_s): [(500.5, 0.067), (1684.5, 0.131)]
+ n5: samples=16946 negative=0 implausible_high(>2*RTT+50ms)=2 log_clock_steps_back(>50ms)=5
+     steps (t_s, back_s): [(304.6, 0.058), (991.0, 0.051), (1033.5, 0.062), (1685.3, 0.086), (1704.9, 0.167)]
+ total: samples=66527 negative=0 implausible_high=2 max_clock_step_back=0.279s
+ ACCEPT dynatune
+2026-12-22T14:42:45Z dynatune: REJECTED (clock log), moved to results/fig7/_partial/dynatune-20261222T144245Z
+2026-12-22T14:42:45Z fixk: clock probe
+samples=38 offset first=+0.048s last=+0.042s drift=-0.006% max|jump|=0.064s backward steps>0.05s=[(8.3, -0.053)] max backward=0.053s ; FAIL if any backward step > 0.4s
+PROBE PASS
+2026-12-22T14:44:27Z fixk: start (fixk full)
+fixk/full t=0s loss=0% leader=n1 term=2 h={'n5': 30, 'n2': 27, 'n4': 37, 'n3': 29}
+fixk/full t=30s loss=0% leader=n1 term=2 h={'n5': 29, 'n2': 21, 'n4': 23, 'n3': 30}
+fixk/full t=60s loss=0% leader=n1 term=2 h={'n5': 30, 'n2': 36, 'n4': 28, 'n3': 29}
+fixk/full t=90s loss=0% leader=n1 term=2 h={'n5': 34, 'n2': 25, 'n4': 22, 'n3': 21}
+fixk/full t=120s loss=0% leader=n1 term=2 h={'n5': 36, 'n2': 31, 'n4': 23, 'n3': 30}
+fixk/full t=150s loss=0% leader=n1 term=2 h={'n5': 30, 'n2': 25, 'n4': 35, 'n3': 25}
+fixk/full t=180s loss=5% leader=n1 term=2 h={'n5': 29, 'n2': 20, 'n4': 31, 'n3': 37}
+fixk/full t=210s loss=5% leader=n1 term=2 h={'n5': 28, 'n2': 24, 'n4': 35, 'n3': 20}
+fixk/full t=240s loss=5% leader=n1 term=2 h={'n5': 22, 'n2': 30, 'n4': 29, 'n3': 31}
+fixk/full t=270s loss=5% leader=n1 term=2 h={'n5': 20, 'n2': 35, 'n4': 33, 'n3': 24}
+fixk/full t=300s loss=5% leader=n1 term=2 h={'n5': 25, 'n2': 35, 'n4': 25, 'n3': 34}
+fixk/full t=330s loss=5% leader=n1 term=2 h={'n5': 33, 'n2': 36, 'n4': 22, 'n3': 29}
+fixk/full t=360s loss=10% leader=n1 term=2 h={'n5': 34, 'n2': 25, 'n4': 22, 'n3': 32}
+fixk/full t=390s loss=10% leader=n1 term=2 h={'n5': 25, 'n2': 21, 'n4': 26, 'n3': 29}
+fixk/full t=420s loss=10% leader=n1 term=2 h={'n5': 22, 'n2': 30, 'n4': 39, 'n3': 19}
+fixk/full t=450s loss=10% leader=n1 term=2 h={'n5': 19, 'n2': 20, 'n4': 20, 'n3': 29}
+fixk/full t=480s loss=10% leader=n1 term=2 h={'n5': 24, 'n2': 29, 'n4': 21, 'n3': 24}
+fixk/full t=510s loss=10% leader=n1 term=2 h={'n5': 25, 'n2': 32, 'n4': 30, 'n3': 22}
+fixk/full t=540s loss=15% leader=n1 term=2 h={'n5': 33, 'n2': 34, 'n4': 23, 'n3': 37}
+fixk/full t=570s loss=15% leader=n1 term=2 h={'n5': 29, 'n2': 32, 'n4': 22, 'n3': 21}
+fixk/full t=600s loss=15% leader=n1 term=2 h={'n5': 23, 'n2': 34, 'n4': 37, 'n3': 37}
+fixk/full t=630s loss=15% leader=n1 term=2 h={'n5': 20, 'n2': 32, 'n4': 26, 'n3': 38}
+fixk/full t=660s loss=15% leader=n1 term=2 h={'n5': 33, 'n2': 26, 'n4': 22, 'n3': 32}
+fixk/full t=690s loss=15% leader=n1 term=2 h={'n5': 33, 'n2': 25, 'n4': 25, 'n3': 25}
+fixk/full t=720s loss=20% leader=n1 term=2 h={'n5': 19, 'n2': 27, 'n4': 25, 'n3': 23}
+fixk/full t=750s loss=20% leader=n1 term=2 h={'n5': 36, 'n2': 28, 'n4': 33, 'n3': 19}
+fixk/full t=780s loss=20% leader=n1 term=2 h={'n5': 34, 'n2': 20, 'n4': 25, 'n3': 21}
+fixk/full t=810s loss=20% leader=n1 term=2 h={'n5': 34, 'n2': 34, 'n4': 33, 'n3': 41}
+fixk/full t=840s loss=20% leader=n1 term=2 h={'n5': 29, 'n2': 29, 'n4': 22, 'n3': 33}
+fixk/full t=870s loss=20% leader=n1 term=2 h={'n5': 31, 'n2': 23, 'n4': 37, 'n3': 22}
+fixk/full t=900s loss=25% leader=n1 term=2 h={'n5': 19, 'n2': 35, 'n4': 21, 'n3': 33}
+fixk/full t=930s loss=25% leader=n1 term=2 h={'n5': 27, 'n2': 22, 'n4': 35, 'n3': 27}
+fixk/full t=960s loss=25% leader=n1 term=2 h={'n5': 22, 'n2': 21, 'n4': 39, 'n3': 33}
+fixk/full t=990s loss=25% leader=n1 term=2 h={'n5': 23, 'n2': 30, 'n4': 19, 'n3': 33}
+fixk/full t=1020s loss=25% leader=n1 term=2 h={'n5': 24, 'n2': 35, 'n4': 27, 'n3': 34}
+fixk/full t=1050s loss=25% leader=n1 term=2 h={'n5': 19, 'n2': 22, 'n4': 27, 'n3': 37}
+fixk/full t=1080s loss=30% leader=n1 term=2 h={'n5': 22, 'n2': 28, 'n4': 34, 'n3': 23}
+fixk/full t=1110s loss=30% leader=n1 term=2 h={'n5': 27, 'n2': 29, 'n4': 33, 'n3': 37}
+fixk/full t=1140s loss=30% leader=n1 term=2 h={'n5': 26, 'n2': 31, 'n4': 34, 'n3': 27}
+fixk/full t=1170s loss=30% leader=n1 term=2 h={'n5': 26, 'n2': 32, 'n4': 25, 'n3': 23}
+fixk/full t=1200s loss=30% leader=n1 term=2 h={'n5': 22, 'n2': 23, 'n4': 25, 'n3': 26}
+fixk/full t=1230s loss=30% leader=n1 term=2 h={'n5': 36, 'n2': 34, 'n4': 24, 'n3': 28}
+fixk/full t=1260s loss=25% leader=n1 term=2 h={'n5': 35, 'n2': 35, 'n4': 22, 'n3': 32}
+fixk/full t=1290s loss=25% leader=n1 term=2 h={'n5': 25, 'n2': 22, 'n4': 37, 'n3': 36}
+fixk/full t=1320s loss=25% leader=n1 term=2 h={'n5': 33, 'n2': 22, 'n4': 36, 'n3': 22}
+fixk/full t=1350s loss=25% leader=n1 term=2 h={'n5': 23, 'n2': 33, 'n4': 30, 'n3': 41}
+fixk/full t=1380s loss=25% leader=n1 term=2 h={'n5': 25, 'n2': 23, 'n4': 34, 'n3': 20}
+fixk/full t=1410s loss=25% leader=n1 term=2 h={'n5': 28, 'n2': 27, 'n4': 29, 'n3': 20}
+fixk/full t=1440s loss=20% leader=n1 term=2 h={'n5': 39, 'n2': 22, 'n4': 35, 'n3': 30}
+fixk/full t=1470s loss=20% leader=n1 term=2 h={'n5': 22, 'n2': 23, 'n4': 27, 'n3': 31}
+fixk/full t=1500s loss=20% leader=n1 term=2 h={'n5': 34, 'n2': 22, 'n4': 32, 'n3': 26}
+fixk/full t=1530s loss=20% leader=n1 term=2 h={'n5': 34, 'n2': 41, 'n4': 22, 'n3': 24}
+fixk/full t=1560s loss=20% leader=n1 term=2 h={'n5': 39, 'n2': 26, 'n4': 25, 'n3': 21}
+fixk/full t=1590s loss=20% leader=n1 term=2 h={'n5': 28, 'n2': 34, 'n4': 22, 'n3': 25}
+fixk/full t=1620s loss=15% leader=n1 term=2 h={'n5': 29, 'n2': 41, 'n4': 21, 'n3': 37}
+fixk/full t=1650s loss=15% leader=n1 term=2 h={'n5': 26, 'n2': 35, 'n4': 27, 'n3': 36}
+fixk/full t=1680s loss=15% leader=n1 term=2 h={'n5': 23, 'n2': 27, 'n4': 36, 'n3': 32}
+fixk/full t=1710s loss=15% leader=n1 term=2 h={'n5': 41, 'n2': 21, 'n4': 25, 'n3': 34}
+fixk/full t=1740s loss=15% leader=n1 term=2 h={'n5': 39, 'n2': 34, 'n4': 38, 'n3': 34}
+fixk/full t=1770s loss=15% leader=n1 term=2 h={'n5': 38, 'n2': 27, 'n4': 32, 'n3': 22}
+fixk/full t=1800s loss=10% leader=n1 term=2 h={'n5': 30, 'n2': 41, 'n4': 26, 'n3': 25}
+fixk/full t=1830s loss=10% leader=n1 term=2 h={'n5': 44, 'n2': 43, 'n4': 39, 'n3': 39}
+fixk/full t=1860s loss=10% leader=n1 term=2 h={'n5': 26, 'n2': 30, 'n4': 23, 'n3': 42}
+fixk/full t=1890s loss=10% leader=n1 term=2 h={'n5': 62, 'n2': 49, 'n4': 60, 'n3': 140}
+fixk/full t=1920s loss=10% leader=n1 term=2 h={'n5': 32, 'n2': 23, 'n4': 28, 'n3': 42}
+fixk/full t=1950s loss=10% leader=n1 term=2 h={'n5': 33, 'n2': 21, 'n4': 25, 'n3': 39}
+fixk/full t=1980s loss=5% leader=n1 term=2 h={'n5': 39, 'n2': 47, 'n4': 20, 'n3': 20}
+fixk/full t=2010s loss=5% leader=n1 term=2 h={'n5': 22, 'n2': 39, 'n4': 308, 'n3': 32}
+fixk/full t=2040s loss=5% leader=n1 term=2 h={'n5': 26, 'n2': 36, 'n4': 91, 'n3': 25}
+fixk/full t=2070s loss=5% leader=n1 term=2 h={'n5': 22, 'n2': 25, 'n4': 41, 'n3': 40}
+fixk/full t=2100s loss=5% leader=n1 term=2 h={'n5': 22, 'n2': 22, 'n4': 37, 'n3': 27}
+fixk/full t=2130s loss=5% leader=n1 term=2 h={'n5': 31, 'n2': 25, 'n4': 20, 'n3': 24}
+fixk/full t=2160s loss=0% leader=n1 term=2 h={'n5': 33, 'n2': 23, 'n4': 28, 'n3': 28}
+fixk/full t=2190s loss=0% leader=n1 term=2 h={'n5': 33, 'n2': 32, 'n4': 26, 'n3': 23}
+fixk/full t=2220s loss=0% leader=n1 term=2 h={'n5': 34, 'n2': 23, 'n4': 27, 'n3': 25}
+fixk/full t=2250s loss=0% leader=n1 term=2 h={'n5': 20, 'n2': 27, 'n4': 28, 'n3': 27}
+fixk/full t=2280s loss=0% leader=n1 term=2 h={'n5': 24, 'n2': 35, 'n4': 31, 'n3': 33}
+fixk/full t=2310s loss=0% leader=n1 term=2 h={'n5': 33, 'n2': 23, 'n4': 20, 'n3': 30}
+fixk/full t=2340s loss=0% leader=n1 term=2 h={'n5': 34, 'n2': 32, 'n4': 31, 'n3': 36}
+2026-12-22T15:34:22Z fixk: loss_sweep exit 0
+=== fixk: samples=799 span=1..2383s, gated window 9.600999999999999..2379.601s (warm-up + run) covered=True gaps>10s=[]
+    in window, backward steps >0.05 s (t_s, step_s, exec_rtt_s): [(20.7, -0.066, 0.56), (41.0, -0.073, 0.47), (64.1, -0.057, 0.42), (73.1, -0.129, 0.66), (108.2, -0.306, 0.94), (119.6, -0.054, 0.46), (128.4, -0.075, 0.56), (143.1, -0.109, 0.57), (197.7, -0.073, 0.53), (212.0, -0.089, 0.5), (218.3, -0.301, 0.93), (233.0, -0.198, 0.78), (253.8, -0.152, 0.66), (262.7, -0.117, 0.59), (283.3, -0.129, 1.01)] ...  max backward=0.632s
+    outside window (not gated): [(3.5, -0.059, 0.27), (2383.0, -0.221, 0.75)]
+    CLOCK REJECT fixk (need coverage, no gap, max backward <= 0.4 s in window, not aborted)
+=== fixk (t0 container 2026-12-22T14:45:07.270239Z)
+ n1: samples=0 negative=0 implausible_high(>2*RTT+50ms)=0 log_clock_steps_back(>50ms)=3
+     steps (t_s, back_s): [(1520.0, 0.064), (1861.8, 0.053), (1954.8, 0.056)]
+ n2: samples=47331 negative=0 implausible_high(>2*RTT+50ms)=3 log_clock_steps_back(>50ms)=1
+     steps (t_s, back_s): [(2053.1, 0.075)]
+ n3: samples=49281 negative=0 implausible_high(>2*RTT+50ms)=23 log_clock_steps_back(>50ms)=5
+     steps (t_s, back_s): [(210.5, 0.053), (1823.5, 0.339), (2470.6, 0.174), (2472.1, 0.168), (2472.4, 0.062)]
+ n4: samples=52311 negative=5 implausible_high(>2*RTT+50ms)=28 log_clock_steps_back(>50ms)=4
+     steps (t_s, back_s): [(1541.0, 0.186), (1621.3, 0.054), (1981.0, 0.579), (2529.3, 0.338)]
+     first negatives (t_s, ms): [(2529.1, -138), (2529.1, -138), (2529.1, -138), (2529.1, -138), (2529.3, -138)]
+ n5: samples=56300 negative=6 implausible_high(>2*RTT+50ms)=30 log_clock_steps_back(>50ms)=5
+     steps (t_s, back_s): [(1850.5, 0.091), (2471.9, 1.376), (2480.2, 0.087), (2529.3, 0.339), (2772.8, 0.057)]
+     first negatives (t_s, ms): [(2529.1, -138), (2529.1, -138), (2529.1, -138), (2529.1, -138), (2529.2, -138), (2529.2, -138)]
+ total: samples=205223 negative=11 implausible_high=84 max_clock_step_back=1.376s
+ REJECT fixk (need negative<=11 and max step<=0.4 s)
+2026-12-22T15:36:27Z fixk: REJECTED (clock log + rtt_check), moved to results/fig7/_partial/fixk-20261222T153626Z
+2026-12-22T15:36:27Z fixk-info: clock probe
+samples=38 offset first=+0.053s last=+0.052s drift=-0.001% max|jump|=0.020s backward steps>0.05s=[] max backward=0.020s ; FAIL if any backward step > 0.4s
+PROBE PASS
+2026-12-22T15:38:09Z fixk-info: start (fixk full-info)
+fixk/full-info t=0s loss=0% leader=n5 term=2 h={}
+fixk/full-info t=30s loss=0% leader=n5 term=2 h={}
+fixk/full-info t=60s loss=0% leader=n5 term=2 h={}
+fixk/full-info t=90s loss=0% leader=n5 term=2 h={}
+fixk/full-info t=120s loss=0% leader=n5 term=2 h={}
+fixk/full-info t=150s loss=0% leader=n5 term=2 h={}
+fixk/full-info t=180s loss=5% leader=n5 term=2 h={}
+fixk/full-info t=210s loss=5% leader=n5 term=2 h={}
+fixk/full-info t=240s loss=5% leader=n5 term=2 h={}
+fixk/full-info t=270s loss=5% leader=n5 term=2 h={}
+fixk/full-info t=300s loss=5% leader=n5 term=2 h={}
+fixk/full-info t=330s loss=5% leader=n5 term=2 h={}
+fixk/full-info t=360s loss=10% leader=n5 term=2 h={}
+fixk/full-info t=390s loss=10% leader=n5 term=2 h={}
+fixk/full-info t=420s loss=10% leader=n5 term=2 h={}
+fixk/full-info t=450s loss=10% leader=n5 term=2 h={}
+fixk/full-info t=480s loss=10% leader=n5 term=2 h={}
+fixk/full-info t=510s loss=10% leader=n5 term=2 h={}
+fixk/full-info t=540s loss=15% leader=n5 term=2 h={}
+fixk/full-info t=570s loss=15% leader=n5 term=2 h={}
+fixk/full-info t=600s loss=15% leader=n5 term=2 h={}
+fixk/full-info t=630s loss=15% leader=n5 term=2 h={}
+fixk/full-info t=660s loss=15% leader=n5 term=2 h={}
+fixk/full-info t=690s loss=15% leader=n5 term=2 h={}
+fixk/full-info t=720s loss=20% leader=n5 term=2 h={}
+fixk/full-info t=750s loss=20% leader=n5 term=2 h={}
+fixk/full-info t=780s loss=20% leader=n5 term=2 h={}
+fixk/full-info t=810s loss=20% leader=n5 term=2 h={}
+fixk/full-info t=840s loss=20% leader=n5 term=2 h={}
+fixk/full-info t=870s loss=20% leader=n5 term=2 h={}
+fixk/full-info t=900s loss=25% leader=n5 term=2 h={}
+fixk/full-info t=930s loss=25% leader=n5 term=2 h={}
+fixk/full-info t=960s loss=25% leader=n5 term=2 h={}
+fixk/full-info t=990s loss=25% leader=n5 term=2 h={}
+fixk/full-info t=1020s loss=25% leader=n5 term=2 h={}
+fixk/full-info t=1050s loss=25% leader=n5 term=2 h={}
+fixk/full-info t=1080s loss=30% leader=n5 term=2 h={}
+fixk/full-info t=1110s loss=30% leader=n5 term=2 h={}
+fixk/full-info t=1140s loss=30% leader=n5 term=2 h={}
+fixk/full-info t=1170s loss=30% leader=n5 term=2 h={}
+fixk/full-info t=1200s loss=30% leader=n5 term=2 h={}
+fixk/full-info t=1230s loss=30% leader=n5 term=2 h={}
+fixk/full-info t=1260s loss=25% leader=n5 term=2 h={}
+fixk/full-info t=1290s loss=25% leader=n5 term=2 h={}
+fixk/full-info t=1320s loss=25% leader=n5 term=2 h={}
+fixk/full-info t=1350s loss=25% leader=n5 term=2 h={}
+fixk/full-info t=1380s loss=25% leader=n5 term=2 h={}
+fixk/full-info t=1410s loss=25% leader=n5 term=2 h={}
+fixk/full-info t=1440s loss=20% leader=n5 term=2 h={}
+fixk/full-info t=1470s loss=20% leader=n5 term=2 h={}
+fixk/full-info t=1500s loss=20% leader=n5 term=2 h={}
+fixk/full-info t=1530s loss=20% leader=n5 term=2 h={}
+fixk/full-info t=1560s loss=20% leader=n5 term=2 h={}
+fixk/full-info t=1590s loss=20% leader=n5 term=2 h={}
+fixk/full-info t=1620s loss=15% leader=n5 term=2 h={}
+fixk/full-info t=1650s loss=15% leader=n5 term=2 h={}
+fixk/full-info t=1680s loss=15% leader=n5 term=2 h={}
+fixk/full-info t=1710s loss=15% leader=n5 term=2 h={}
+fixk/full-info t=1740s loss=15% leader=n5 term=2 h={}
+fixk/full-info t=1770s loss=15% leader=n5 term=2 h={}
+fixk/full-info t=1800s loss=10% leader=n5 term=2 h={}
+fixk/full-info t=1830s loss=10% leader=n5 term=2 h={}
+fixk/full-info t=1860s loss=10% leader=n5 term=2 h={}
+fixk/full-info t=1890s loss=10% leader=n5 term=2 h={}
+fixk/full-info t=1920s loss=10% leader=n5 term=2 h={}
+fixk/full-info t=1950s loss=10% leader=n5 term=2 h={}
+fixk/full-info t=1980s loss=5% leader=n5 term=2 h={}
+fixk/full-info t=2010s loss=5% leader=n5 term=2 h={}
+fixk/full-info t=2040s loss=5% leader=n5 term=2 h={}
+fixk/full-info t=2070s loss=5% leader=n5 term=2 h={}
+fixk/full-info t=2100s loss=5% leader=n5 term=2 h={}
+fixk/full-info t=2130s loss=5% leader=n5 term=2 h={}
+fixk/full-info t=2160s loss=0% leader=n5 term=2 h={}
+fixk/full-info t=2190s loss=0% leader=n5 term=2 h={}
+fixk/full-info t=2220s loss=0% leader=n5 term=2 h={}
+fixk/full-info t=2250s loss=0% leader=n5 term=2 h={}
+fixk/full-info t=2280s loss=0% leader=n5 term=2 h={}
+fixk/full-info t=2310s loss=0% leader=n5 term=2 h={}
+fixk/full-info t=2340s loss=0% leader=n5 term=2 h={}
+2026-12-22T16:17:55Z fixk-info: loss_sweep exit 0
+=== fixk-info: samples=897 span=1..2381s, gated window 8.645000000000003..2378.645s (warm-up + run) covered=True gaps>10s=[]
+    in window, backward steps >0.05 s (t_s, step_s, exec_rtt_s): [(51.5, -0.054, 0.29), (91.7, -0.111, 0.39), (131.6, -0.07, 0.32), (153.2, -0.099, 0.36), (158.5, -0.051, 0.24), (166.7, -0.079, 0.31), (286.6, -0.087, 0.34), (358.6, -0.076, 0.33), (401.5, -0.058, 0.32), (446.7, -0.073, 0.28), (486.7, -0.098, 0.37), (611.7, -0.083, 0.31), (691.6, -0.072, 0.31), (731.5, -0.051, 0.31), (771.5, -0.051, 0.27)] ...  max backward=0.111s
+    outside window (not gated): []
+    CLOCK ACCEPT fixk-info
+2026-12-22T16:17:55Z fixk-info: ACCEPTED
+2026-12-22T16:17:55Z dynatune-info: clock probe
+samples=38 offset first=+0.052s last=+0.047s drift=-0.006% max|jump|=0.037s backward steps>0.05s=[] max backward=0.029s ; FAIL if any backward step > 0.4s
+PROBE PASS
+2026-12-22T16:19:37Z dynatune-info: start (dynatune full-info)
+dynatune/full-info t=0s loss=0% leader=n1 term=2 h={}
+dynatune/full-info t=30s loss=0% leader=n1 term=2 h={}
+dynatune/full-info t=60s loss=0% leader=n1 term=2 h={}
+dynatune/full-info t=90s loss=0% leader=n1 term=2 h={}
+dynatune/full-info t=120s loss=0% leader=n1 term=2 h={}
+dynatune/full-info t=150s loss=0% leader=n1 term=2 h={}
+dynatune/full-info t=180s loss=5% leader=n1 term=2 h={}
+dynatune/full-info t=210s loss=5% leader=n1 term=2 h={}
+dynatune/full-info t=240s loss=5% leader=n1 term=2 h={}
+dynatune/full-info t=270s loss=5% leader=n1 term=2 h={}
+dynatune/full-info t=300s loss=5% leader=n1 term=2 h={}
+dynatune/full-info t=330s loss=5% leader=n1 term=2 h={}
+dynatune/full-info t=360s loss=10% leader=n1 term=2 h={}
+dynatune/full-info t=390s loss=10% leader=n1 term=2 h={}
+dynatune/full-info t=420s loss=10% leader=n1 term=2 h={}
+dynatune/full-info t=450s loss=10% leader=n1 term=2 h={}
+dynatune/full-info t=480s loss=10% leader=n1 term=2 h={}
+dynatune/full-info t=510s loss=10% leader=n1 term=2 h={}
+dynatune/full-info t=540s loss=15% leader=n1 term=2 h={}
+dynatune/full-info t=570s loss=15% leader=n1 term=2 h={}
+dynatune/full-info t=600s loss=15% leader=n1 term=2 h={}
+dynatune/full-info t=630s loss=15% leader=n1 term=2 h={}
+dynatune/full-info t=660s loss=15% leader=n1 term=2 h={}
+dynatune/full-info t=690s loss=15% leader=n1 term=2 h={}
+dynatune/full-info t=720s loss=20% leader=n1 term=2 h={}
+dynatune/full-info t=750s loss=20% leader=n1 term=2 h={}
+dynatune/full-info t=780s loss=20% leader=n1 term=2 h={}
+dynatune/full-info t=810s loss=20% leader=n1 term=2 h={}
+dynatune/full-info t=840s loss=20% leader=n1 term=2 h={}
+dynatune/full-info t=870s loss=20% leader=n1 term=2 h={}
+dynatune/full-info t=900s loss=25% leader=n1 term=2 h={}
+dynatune/full-info t=930s loss=25% leader=n1 term=2 h={}
+dynatune/full-info t=960s loss=25% leader=n1 term=2 h={}
+dynatune/full-info t=990s loss=25% leader=n1 term=2 h={}
+dynatune/full-info t=1020s loss=25% leader=n1 term=2 h={}
+dynatune/full-info t=1050s loss=25% leader=n1 term=2 h={}
+dynatune/full-info t=1080s loss=30% leader=n1 term=2 h={}
+dynatune/full-info t=1110s loss=30% leader=n1 term=2 h={}
+dynatune/full-info t=1140s loss=30% leader=n1 term=2 h={}
+dynatune/full-info t=1170s loss=30% leader=n1 term=2 h={}
+dynatune/full-info t=1200s loss=30% leader=n1 term=2 h={}
+dynatune/full-info t=1230s loss=30% leader=n1 term=2 h={}
+dynatune/full-info t=1260s loss=25% leader=n1 term=2 h={}
+dynatune/full-info t=1290s loss=25% leader=n1 term=2 h={}
+dynatune/full-info t=1320s loss=25% leader=n1 term=2 h={}
+dynatune/full-info t=1350s loss=25% leader=n1 term=2 h={}
+dynatune/full-info t=1380s loss=25% leader=n1 term=2 h={}
+dynatune/full-info t=1410s loss=25% leader=n1 term=2 h={}
+dynatune/full-info t=1440s loss=20% leader=n1 term=2 h={}
+dynatune/full-info t=1470s loss=20% leader=n1 term=2 h={}
+dynatune/full-info t=1500s loss=20% leader=n1 term=2 h={}
+dynatune/full-info t=1530s loss=20% leader=n1 term=2 h={}
+dynatune/full-info t=1560s loss=20% leader=n1 term=2 h={}
+dynatune/full-info t=1590s loss=20% leader=n1 term=2 h={}
+dynatune/full-info t=1620s loss=15% leader=n1 term=2 h={}
+dynatune/full-info t=1650s loss=15% leader=n1 term=2 h={}
+dynatune/full-info t=1680s loss=15% leader=n1 term=2 h={}
+dynatune/full-info t=1710s loss=15% leader=n1 term=2 h={}
+dynatune/full-info t=1740s loss=15% leader=n1 term=2 h={}
+dynatune/full-info t=1770s loss=15% leader=n1 term=2 h={}
+dynatune/full-info t=1800s loss=10% leader=n1 term=2 h={}
+dynatune/full-info t=1830s loss=10% leader=n1 term=2 h={}
+dynatune/full-info t=1860s loss=10% leader=n1 term=2 h={}
+dynatune/full-info t=1890s loss=10% leader=n1 term=2 h={}
+dynatune/full-info t=1920s loss=10% leader=n1 term=2 h={}
+dynatune/full-info t=1950s loss=10% leader=n1 term=2 h={}
+dynatune/full-info t=1980s loss=5% leader=n1 term=2 h={}
+dynatune/full-info t=2010s loss=5% leader=n1 term=2 h={}
+dynatune/full-info t=2040s loss=5% leader=n1 term=2 h={}
+dynatune/full-info t=2070s loss=5% leader=n1 term=2 h={}
+dynatune/full-info t=2100s loss=5% leader=n1 term=2 h={}
+dynatune/full-info t=2130s loss=5% leader=n1 term=2 h={}
+dynatune/full-info t=2160s loss=0% leader=n1 term=2 h={}
+dynatune/full-info t=2190s loss=0% leader=n1 term=2 h={}
+dynatune/full-info t=2220s loss=0% leader=n1 term=2 h={}
+dynatune/full-info t=2250s loss=0% leader=n1 term=2 h={}
+dynatune/full-info t=2280s loss=0% leader=n1 term=2 h={}
+dynatune/full-info t=2310s loss=0% leader=n1 term=2 h={}
+dynatune/full-info t=2340s loss=0% leader=n1 term=2 h={}
+2026-12-22T16:59:24Z dynatune-info: loss_sweep exit 0
+=== dynatune-info: samples=901 span=1..2383s, gated window 9.197000000000003..2379.197s (warm-up + run) covered=True gaps>10s=[]
+    in window, backward steps >0.05 s (t_s, step_s, exec_rtt_s): [(72.0, -0.068, 0.26), (302.1, -0.058, 0.28), (347.1, -0.055, 0.27), (392.1, -0.075, 0.34), (482.1, -0.053, 0.25), (503.6, -0.103, 0.49), (522.1, -0.058, 0.24), (612.1, -0.097, 0.31), (792.0, -0.086, 0.3), (882.0, -0.067, 0.27), (927.1, -0.083, 0.3), (972.1, -0.056, 0.29), (1017.1, -0.082, 0.31), (1035.8, -0.054, 0.22), (1102.0, -0.077, 0.33)] ...  max backward=0.103s
+    outside window (not gated): []
+    CLOCK ACCEPT dynatune-info
+2026-12-22T16:59:24Z dynatune-info: ACCEPTED
+E:\University\Projects\Dynatune2\harness\plot_fig7.py:169: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax_h.legend(fontsize=7.5, loc="upper right", frameon=False); ax_n.legend(fontsize=7.5, loc="upper left", ncol=2, frameon=False)
+2026-12-22T16:59:28Z fig7 full sequence done

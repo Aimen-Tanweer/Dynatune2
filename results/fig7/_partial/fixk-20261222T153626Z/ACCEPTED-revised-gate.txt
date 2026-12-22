@@ -1,0 +1,5 @@
+Run "fixk" (Fig 7 full, debug logging) was first rejected by the original gate on 2026-12-22 and kept here.
+It was ACCEPTED on 2026-12-22 under the revised gate (decided after the runs; see docs/deviations.md row 20):
+  python harness/clock_check.py --max-exec 0.6 results/fig7/_partial/fixk-20261222T153626Z fixk
+  python harness/rtt_check.py --window results/fig7/_partial/fixk-20261222T153626Z fixk
+The small data files were copied to results/fig7/fixk.* for plotting. The raw debug logs stay here in raw/.

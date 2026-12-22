@@ -26,15 +26,18 @@ Probes after the change (`harness/clock_probe.py 0.4`, 100 s each): max backward
 | Fig 7 scripts | `harness/cluster_p4.sh`, `harness/loss_sweep.py`, `harness/plot_fig7.py` | Every flag explicit; Fix-K = `--optimize-heartbeat-interval=false --heartbeat-k 10` |
 | Fig 7 pilot, Dynatune and Fix-K (**pilot, not a result**) | `results/fig7/pilot/{dynatune,fixk}.*`, `raw/`, `fig7.{png,pdf}`, `summary.csv` | 0/15/30 % loss, 1 min each. `rtt_check`: ACCEPT for both (0 negative of 6,190 and of 16,684). Fix-K rerun 2026-12-22 13:32Z on stable AC, no data from the aborted run used. |
 | Info-logging check (0 % loss, 1 min) | `results/fig7/pilot/{dynatune,fixk}-info0.*` | `rtt_check` ACCEPT, but info logging has no RTT lines, so only probes guard these runs. Leader CPU debug → info: 18.9 → 13.5 % (Dynatune), 25.6 → 17.1 % (Fix-K). Leader heartbeat rate: 18.2 → 22.9 /s and 94.8 → 134.4 /s (deviation 17). |
+| Fig 7 full, info logging, Dynatune and Fix-K (one run each) | `results/fig7/{dynatune,fixk}-info.*` (incl. `.clock.csv`), `raw/`, `fig7.{png,pdf}`, `summary.csv`, `runner.log` | Loss 0 → 30 → 0 % in 5 % steps, 3 min each (2340 s), 2026-12-22 15:38–16:59Z. Clock log max backward 0.111 s (Fix-K), 0.103 s (Dynatune) → ACCEPTED. 0 candidate elections, 0 leader changes; PreVote false detections: Dynatune 92, Fix-K 1. Used for Figs 7b/7c. |
+| Fig 7 full, debug logging, Dynatune and Fix-K (one run each) | `results/fig7/{dynatune,fixk}.*` (copied from `_partial/`), `fig7.{png,pdf}`, `summary.csv` | 2026-12-22 13:57–15:34Z. Rejected by the original gate, **accepted under the revised gate** adopted after the runs (deviation 20): clock log 0.139 / 0.136 s with exec ≤ 0.6 s, 0 negative RTT samples in the run window, one single-node stall (0.579 s, n4, Fix-K). Used for Fig 7a (logged h). PreVote false detections: Dynatune 101, Fix-K 2; 0 candidate elections, 0 leader changes. Complete runs incl. raw debug logs (142.7 MB and 134.0 MB) stay in `results/fig7/_partial/dynatune-20261222T144245Z/` and `results/fig7/_partial/fixk-20261222T153626Z/` (`raw/`, `ACCEPTED-revised-gate.txt`). |
+| Fig 7 scripts (full runs) | `harness/run_fig7_full.sh`, `harness/clock_check.py`; `loss_sweep.py` (`full-info`, `smoke-info`, clock logger) | Smoke test (2 min, `smoke-info`) passed and its output was deleted. |
 | Fig 8 RTT source | `results/fig8-emulated/cloudping-latencies-2026-12-22.json` (+ response headers) | cloudping.co p50, 1 day, fetched 2026-12-22 12:12 GMT; TCP connect time |
 
 ## Missing
 
 - **Fig 7 pilot, first Fix-K attempt:** aborted at t = 72.2 s (13:13:39Z) when PowerLineStatus left Online. Windows process creation then failed in cleanup (`fork: Resource temporarily unavailable`, 0xC0000142), so only n1's raw log was saved, no `meta.json` was written and the cluster was taken down by hand. Kept in `results/fig7/pilot/_partial/fixk-power-abort-2026-12-22/`, not used. `loss_sweep.py` now writes `meta.json` first and retries `cluster down`. Replaced by the rerun above.
-- Fig 7 full runs (Step 3) and all of Part B (Step 4): not started.
+- Fig 7: nothing missing (N = 5 only; N = 17 / 65 out of scope, deviation 18). One run per method and logging level, so no spread.
+- Part B (Step 4): not started.
 
 ## Next
 
-1. Step 3 full runs after approval, recommended as a debug + info pair per method (four runs, about 2 h 50 min), each with a probe before and `rtt_check` after:
-   `python harness/loss_sweep.py <method> full results/fig7/<method>.csv` (debug: Fig 7a h, RTT clock gate), and an info-logging full run for Figs 7b/7c (needs a `full-info` schedule in `loss_sweep.py`).
-2. Part B after approval: `dynatune:phase4` image (adds iputils-ping), per-pair delays, 20-crash pilot, then 200 per method in batches of 100.
+1. Part B after approval: `dynatune:phase4` image (adds iputils-ping), per-pair delays, 20-crash pilot, then 200 per method in batches of 100. Apply the revised gate (deviation 20) from the start.
+

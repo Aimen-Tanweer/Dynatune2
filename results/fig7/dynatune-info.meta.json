@@ -1,0 +1,85 @@
+{
+ "method": "dynatune",
+ "schedule_name": "full-info",
+ "log_level": "info",
+ "loss_schedule": [
+  [
+   0,
+   0
+  ],
+  [
+   180,
+   5
+  ],
+  [
+   360,
+   10
+  ],
+  [
+   540,
+   15
+  ],
+  [
+   720,
+   20
+  ],
+  [
+   900,
+   25
+  ],
+  [
+   1080,
+   30
+  ],
+  [
+   1260,
+   25
+  ],
+  [
+   1440,
+   20
+  ],
+  [
+   1620,
+   15
+  ],
+  [
+   1800,
+   10
+  ],
+  [
+   1980,
+   5
+  ],
+  [
+   2160,
+   0
+  ]
+ ],
+ "total_s": 2340,
+ "schedule": [
+  [
+   0,
+   200
+  ]
+ ],
+ "netem": "delay 100ms loss p% on every node's eth0 egress",
+ "warmup_s": 30,
+ "cpus_per_container": 0.7,
+ "heartbeat_k_flag": 10,
+ "aborted": null,
+ "ac_line_status_at_start": 1,
+ "clock_log_t_ref_host": 1797956377.5711565,
+ "member_ids": {
+  "6169974699323008443": "n2",
+  "14438140119470093538": "n4",
+  "14463084045630027246": "n3",
+  "16133118550452906467": "n5",
+  "18011852095094333292": "n1"
+ },
+ "t0_host": 1797956416.7680387,
+ "clock_offset_s": -0.015388965606689453,
+ "leader_at_t0": "n1",
+ "t0_minus_clock_t_ref_s": 39.197,
+ "finished_utc": "2026-12-22T16:59:22.412888+00:00"
+}

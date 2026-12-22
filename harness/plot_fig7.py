@@ -1,5 +1,6 @@
 # usage: python harness/plot_fig7.py <dir> [--pilot]
-# Reads <dir>/{dynatune,fixk}{.csv,.stats.csv,.events.csv,.schedule.csv,.meta.json} from loss_sweep.py and writes
+# Reads <dir>/{dynatune,fixk}[-info]{.csv,.stats.csv,.events.csv,.schedule.csv,.meta.json} from loss_sweep.py:
+# panel (a) h from the debug runs, panels (b)/(c) CPU and network from the -info runs when present. Writes
 # <dir>/fig7.{png,pdf} plus <dir>/summary.csv (one row per method x loss step). Also summarises
 # <dir>/{dynatune,fixk}-info0.* (0 % loss, info logging) if present, for the logging-overhead check.
 # Panels share the time axis: loss setting, (a) h, (b) CPU, (c) network I/O (rx+tx, paper: "combined values of
@@ -107,6 +108,10 @@ def summarize(method, run, tag):
                         if len(sent) > 1 and sent[0][1] == sent[-1][1] and sent[-1][0] > sent[0][0] else "",
                     "hb_per_s_from_h": avg(pred),
                     "leader_udp_out_per_s": avg(x.get("udp_out") for x in lead),
+                    # per-follower interval: harmonic mean of logged h (ticks) vs measured from the leader's UDP send rate
+                    "h_harmonic_ms": round(4000 / avg(pred), 1) if pred else "",
+                    "hb_interval_measured_ms": round(4000 / avg(x.get("udp_out") for x in lead), 1)
+                        if avg(x.get("udp_out") for x in lead) not in ("", 0) else "",
                     "h_mean_ms": avg(hs), "h_min_ms": min(hs) if hs else "", "h_max_ms": max(hs) if hs else "",
                     "cpu_leader_pct": avg(x.get("cpu") for x in lead), "cpu_follower_pct": avg(x.get("cpu") for x in fol),
                     "cpu_max_any_node_pct": round(max(allcpu), 1) if allcpu else "",
@@ -117,23 +122,31 @@ def summarize(method, run, tag):
 
 def main():
     d = sys.argv[1]; pilot = "--pilot" in sys.argv
-    runs = {m: load(d, m) for m in ("dynatune", "fixk")}
+    runs = {m: load(d, m) for m in ("dynatune", "fixk")}          # debug logging: h (and the RTT clock gate)
     runs = {m: r for m, r in runs.items() if r}
+    info = {m: load(d, f"{m}-info") for m in ("dynatune", "fixk")}  # info logging: CPU and network, if present
+    info = {m: r for m, r in info.items() if r}
     summary = []
     for m, r in runs.items(): summary += summarize(m, r, m)
+    for m, r in info.items(): summary += summarize(m, r, f"{m}-info")
     for m in ("dynatune", "fixk"):
         r = load(d, f"{m}-info0")
         if r: summary += summarize(m, r, f"{m}-info0")
     if summary:
         with open(os.path.join(d, "summary.csv"), "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(summary[0].keys())); w.writeheader(); w.writerows(summary)
-    if not runs: return
-    fig, axes = plt.subplots(4, 1, figsize=(9, 10), sharex=True, gridspec_kw={"height_ratios": [0.6, 1.4, 1.4, 1.4]})
+    if not runs and not info: return
+    res = info if info else runs; res_level = "info" if info else "debug"
+    fig, axes = plt.subplots(4, 1, figsize=(9, 10.5), sharex=True, gridspec_kw={"height_ratios": [0.6, 1.4, 1.4, 1.4]})
     ax0, ax_h, ax_c, ax_n = axes
-    any_run = next(iter(runs.values()))
+    any_run = next(iter((runs or info).values()))
     ls = any_run["meta"]["loss_schedule"]; total = any_run["meta"]["total_s"]
     ax0.step([s for s, _ in ls] + [total], [p for _, p in ls] + [ls[-1][1]], where="post", color="#52514e", lw=2)
     ax0.set_ylabel("Loss set (%)"); ax0.set_ylim(-2, 34)
+    def events(ax_list, r, c):
+        for x in r["events"]:
+            if x["event"] in ("pre-candidate", "candidate") and float(x["t_s"]) >= 0:   # dotted = PreVote false detection / election
+                for a in ax_list: a.axvline(float(x["t_s"]), color=c, lw=0.8, alpha=0.6, ls=":")
     for m, r in runs.items():
         c = COLOR[m]
         t = [float(x["t_s"]) for x in r["rows"]]
@@ -141,24 +154,32 @@ def main():
         mean = [sum(v) / len(v) if v else float("nan") for v in hv]
         ax_h.fill_between(t, [min(v) if v else float("nan") for v in hv], [max(v) if v else float("nan") for v in hv], color=c, alpha=0.18, lw=0)
         ax_h.plot(t, mean, color=c, lw=2, label=f"{LABEL[m]} (mean over followers; band = min-max)")
+        events([ax_h], r, c)
+    if not runs:
+        ax_h.text(0.5, 0.5, "no accepted debug-logging run (h is logged only at debug level)",
+                  ha="center", va="center", transform=ax_h.transAxes, color="#52514e", fontsize=9)
+    for m, r in res.items():
+        c = COLOR[m]
         for who, ls_ in (("leader", "-"), ("follower", "--")):
             xs, cpu, net = series(r, who)
             lab = f"{LABEL[m]} {who}" + (f" ({r['follower']})" if who == "follower" else "")
             ax_c.plot(xs, [v if v is not None else float("nan") for v in cpu], color=c, ls=ls_, lw=2, label=lab)
             ax_n.plot(xs, [v / 1e3 if v is not None else float("nan") for v in net], color=c, ls=ls_, lw=2, label=lab)
-        for x in r["events"]:
-            if x["event"] in ("pre-candidate", "candidate") and float(x["t_s"]) >= 0:   # dotted = PreVote false detection / election
-                for a in (ax_h, ax_c, ax_n): a.axvline(float(x["t_s"]), color=c, lw=0.8, alpha=0.6, ls=":")
+        events([ax_c, ax_n], r, c)
     ax_c.axhline(70, color="#898781", lw=1, ls="-."); ax_c.text(total, 70, " 0.7 CPU limit", va="center", fontsize=8, color="#52514e")
-    ax_h.set_ylabel("(a) heartbeat interval h (ms)"); ax_c.set_ylabel("(b) CPU (% of one core)"); ax_n.set_ylabel("(c) net I/O rx+tx (kB/s)")
+    ax_h.set_ylabel("(a) heartbeat interval h (ms)\n[debug-logging runs]")
+    ax_c.set_ylabel(f"(b) CPU (% of one core)\n[{res_level}-logging runs]")
+    ax_n.set_ylabel(f"(c) net I/O rx+tx (kB/s)\n[{res_level}-logging runs]")
     ax_c.set_ylim(0, 80); ax_n.set_xlabel("Elapsed Time (s)")
     for a in axes: a.grid(True, color="#e1e0d9", lw=0.8); a.set_axisbelow(True)
-    ax_h.legend(fontsize=7.5, loc="upper right", frameon=False); ax_n.legend(fontsize=7.5, loc="upper left", frameon=False)
+    ax_n.set_ylim(0, ax_n.get_ylim()[1] * 1.35)   # headroom so the legend sits above the data
+    if runs: ax_h.legend(fontsize=7.5, loc="upper right", frameon=False)
+    ax_n.legend(fontsize=7.5, loc="upper left", ncol=2, frameon=False)
     ax_c.legend(fontsize=7.5, loc="upper left", bbox_to_anchor=(0, 0.85), ncol=2, frameon=False)   # band between data and the limit line
     title = "Fig 7 (N=5, RTT 200 ms) - emulated on one host, 0.7 CPU/container"
     if pilot: title = "PILOT, NOT A RESULT - " + title
-    title += "\ndotted vertical lines = PreVote false detections (pre-candidate) or elections"
-    fig.suptitle(title, fontsize=10.5); fig.tight_layout()
+    title += "\none run per method and logging level; dotted vertical lines = PreVote false detections (pre-candidate) or elections"
+    fig.suptitle(title, fontsize=10); fig.tight_layout()
     for ext in ("png", "pdf"): fig.savefig(os.path.join(d, f"fig7.{ext}"), dpi=130)
 
 if __name__ == "__main__":

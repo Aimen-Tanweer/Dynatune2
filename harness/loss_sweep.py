@@ -1,7 +1,11 @@
-# usage: python harness/loss_sweep.py <method: dynatune|fixk> <schedule: pilot|full|info0> <out.csv>
+# usage: python harness/loss_sweep.py <method: dynatune|fixk> <schedule: pilot|full|full-info|info0|smoke-info> <out.csv>
 # Fig 7 (paper Sec. IV-C2): RTT fixed at 200 ms (netem delay 100 ms on every node's egress), packet loss
 # 0 -> 30 -> 0 % in 5 % steps, 3 min each ("full"); "pilot" = 0/15/30 %, 1 min each; "info0" = 0 % for 1 min
-# with --log-level info (CPU check without debug logging; h is not logged at info level).
+# with --log-level info (CPU check without debug logging; h is not logged at info level). Any schedule ending in
+# "-info" (or info0) runs with --log-level info: "full-info" = "full"; "smoke-info" = 0 %, 5 %, 1 min each (script test).
+# For the whole run (from before cluster start to after the last step) a throwaway container dt-clocklog, outside
+# n1-n5, logs the Docker VM clock against the Windows clock every 2.5 s to <out>.clock.csv (as clock_probe.py does);
+# check it with harness/clock_check.py. Info runs have no RTT log lines, so rtt_check.py cannot guard them.
 # netem loss applies to every node's egress, so each direction (TCP and UDP) loses p independently.
 # Every 5 s (paper: "every 5 s from each container with docker stats") records docker stats plus exact
 # counters read inside each container: cgroup cpu.stat, eth0 rx/tx bytes, /proc/net/snmp UDP/TCP, tc -s.
@@ -13,11 +17,12 @@ import subprocess, threading, json, time, sys, os, csv, re, datetime, ctypes, sh
 N = 5; names = [f"n{i}" for i in range(1, N + 1)]
 RTT_MS = 200; WARMUP_S = 30
 def loss_schedule(s):  # list of (start_s, loss_pct), total_s
-    if s == "full":
+    if s in ("full", "full-info"):
         losses = list(range(0, 31, 5)) + list(range(25, -1, -5))   # 13 steps
         return [(180 * k, p) for k, p in enumerate(losses)], 180 * len(losses)
     if s == "pilot": return [(0, 0), (60, 15), (120, 30)], 180
     if s == "info0": return [(0, 0)], 60
+    if s == "smoke-info": return [(0, 0), (60, 5)], 120
     raise SystemExit(f"unknown schedule {s}")
 
 ERR_PATH = ""
@@ -143,6 +148,25 @@ def sample(t_rel, sw, sf):
         sw.writerow([round(t_rel, 3), n, roles[n], *ds.get(n, ("", ""))] + cnt.get(n, [None] * 15))
     sf.flush()
 
+# ---- VM clock vs Windows clock for the whole run, from a container outside n1-n5 ----
+CLOCK_NAME = "dt-clocklog"
+def clock_logger(path, t_ref, stop):
+    env = dict(os.environ, MSYS_NO_PATHCONV="1")
+    subprocess.run(["docker", "rm", "-f", CLOCK_NAME], capture_output=True)
+    r = subprocess.run(["docker", "run", "-d", "--rm", "--name", CLOCK_NAME, "--entrypoint", "sleep", "dynatune:local", "86400"],
+                       capture_output=True, text=True, env=env)
+    if r.returncode: log_error(f"clock logger: could not start {CLOCK_NAME}: {r.stderr.strip()}"); return
+    with open(path, "w", newline="", encoding="utf-8") as cf:
+        cw = csv.writer(cf); cw.writerow(["t_host_rel_s", "host_unix_s", "offset_vm_minus_host_s", "exec_rtt_s"]); cf.flush()
+        while not stop.is_set():
+            h0 = time.time()
+            out = subprocess.run(["docker", "exec", CLOCK_NAME, "date", "+%s.%N"], capture_output=True, text=True)
+            h1 = time.time()
+            try: cw.writerow([round((h0 + h1) / 2 - t_ref, 3), round((h0 + h1) / 2, 3), round(float(out.stdout) - (h0 + h1) / 2, 4), round(h1 - h0, 3)]); cf.flush()
+            except ValueError: log_error(f"clock logger: bad date output {out.stdout!r} {out.stderr.strip()!r}")
+            stop.wait(2.5)
+    subprocess.run(["docker", "rm", "-f", CLOCK_NAME], capture_output=True)
+
 def save_raw_logs(out_path, run_name):
     raw = os.path.join(os.path.dirname(out_path) or ".", "raw"); os.makedirs(raw, exist_ok=True)
     for n in names:
@@ -164,7 +188,7 @@ def main():
     if len(sys.argv) != 4 or sys.argv[1] not in ("dynatune", "fixk"):
         raise SystemExit("usage: loss_sweep.py <dynatune|fixk> <pilot|full|info0> <out.csv>")
     method, sched_name, out_path = sys.argv[1], sys.argv[2], sys.argv[3]
-    sched, total = loss_schedule(sched_name); log = "info" if sched_name == "info0" else "debug"
+    sched, total = loss_schedule(sched_name); log = "info" if sched_name == "info0" or sched_name.endswith("-info") else "debug"
     base = out_path[:-4] if out_path.endswith(".csv") else out_path; run_name = os.path.basename(base)
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     ERR_PATH = out_path + ".err.log"; open(ERR_PATH, "w", encoding="utf-8").close()
@@ -185,6 +209,8 @@ def main():
     pf = open(base + ".schedule.csv", "w", newline="", encoding="utf-8"); pw = csv.writer(pf)
     pw.writerow(["step", "loss_pct", "t_planned_s", "t_applied_s", "ok"]); pf.flush()
     rc = 0
+    clock_stop = threading.Event(); t_ref = time.time(); meta["clock_log_t_ref_host"] = t_ref
+    clock_th = threading.Thread(target=clock_logger, args=(base + ".clock.csv", t_ref, clock_stop), daemon=True); clock_th.start()
     try:
         cluster("down")
         if cluster("up", method, log=log).returncode: raise RuntimeError("cluster_p4.sh up failed")
@@ -207,7 +233,7 @@ def main():
         offset = float(r.stdout.strip()) - host_mid if r.returncode == 0 and r.stdout.strip() else 0.0
         if r.returncode: log_error("could not read container clock; assuming offset 0")
         t0_vm = t0 + offset
-        meta.update({"t0_host": t0, "clock_offset_s": offset, "leader_at_t0": leader_now()[0]})
+        meta.update({"t0_host": t0, "clock_offset_s": offset, "leader_at_t0": leader_now()[0], "t0_minus_clock_t_ref_s": round(t0 - t_ref, 3)})
         pw.writerow([0, sched[0][1], 0, 0.0, ok]); pf.flush()
         next_step = 1; k = 0; next_sample = 0.0; ev_done = 0; sampler = None
         while True:
@@ -252,6 +278,7 @@ def main():
         meta["aborted"] = f"error: {e}"; rc = 1; log_error(f"error: {e!r}"); print(f"error: {e}", flush=True)
     finally:   # meta first, cluster down always: a power event can make later process starts fail
         for p in procs: p.kill()
+        clock_stop.set(); clock_th.join(15)
         meta["finished_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
         with open(base + ".meta.json", "w", encoding="utf-8") as mf: json.dump(meta, mf, indent=1)
         f.close(); sf.close(); ef.close(); pf.close()
