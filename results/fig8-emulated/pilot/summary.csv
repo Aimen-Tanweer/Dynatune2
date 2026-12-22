@@ -1,0 +1,12 @@
+method,leader_region,trials,valid,failed,clock_invalid,detection_median_ms,detection_mean_ms,ots_median_ms,ots_mean_ms
+raft,all,10,10,0,0,1280,1245,1717,2027
+raft,N. California,3,3,0,0,1161,1265,1696,2269
+raft,Sao Paulo,4,4,0,0,1280,1237,1647,1668
+raft,Sydney,1,1,0,0,1348,1348,1733,1733
+raft,Tokyo,2,2,0,0,1182,1182,2530,2530
+dynatune,all,10,10,0,0,312,319,1132,1354
+dynatune,London,4,4,0,0,360,348,1142,1208
+dynatune,N. California,1,1,0,0,254,254,1665,1665
+dynatune,Sao Paulo,1,1,0,0,311,311,978,978
+dynatune,Sydney,2,2,0,0,338,338,1132,1132
+dynatune,Tokyo,2,2,0,0,278,278,1902,1902

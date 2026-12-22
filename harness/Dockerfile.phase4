@@ -1,0 +1,5 @@
+# Phase 4 (Fig 8 emulated) image: dynatune:local plus ping (pair RTT check) and curl (etcd /metrics, TCP peer RTT).
+# The etcd, etcd-raft and etcdctl binaries are inherited unchanged from dynatune:local.
+# build: docker build -t dynatune:phase4 -f harness/Dockerfile.phase4 harness
+FROM dynatune:local
+RUN apt-get update && apt-get install -y --no-install-recommends iputils-ping curl && rm -rf /var/lib/apt/lists/*

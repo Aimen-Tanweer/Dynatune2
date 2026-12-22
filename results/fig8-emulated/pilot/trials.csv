@@ -1,0 +1,21 @@
+run,leader,leader_region,detection_ms,ots_ms,new_leader,new_leader_region,t0_host,t_unpause_host,status,batch,method,validity
+0,n4,N. California,1505,3451,n1,Tokyo,1797960547.097,1797960553.382,ok,raft,raft,ok
+1,n1,Tokyo,1316,2798,n3,Sao Paulo,1797960567.081,1797960573.319,ok,raft,raft,ok
+2,n3,Sao Paulo,1304,1593,n4,N. California,1797960587.087,1797960593.342,ok,raft,raft,ok
+3,n4,N. California,1128,1661,n3,Sao Paulo,1797960607.066,1797960613.302,ok,raft,raft,ok
+4,n3,Sao Paulo,1083,1815,n1,Tokyo,1797960627.006,1797960633.325,ok,raft,raft,ok
+5,n1,Tokyo,1048,2261,n5,Sydney,1797960647.538,1797960653.808,ok,raft,raft,ok
+6,n5,Sydney,1348,1733,n3,Sao Paulo,1797960667.641,1797960673.894,ok,raft,raft,ok
+7,n3,Sao Paulo,1269,1562,n4,N. California,1797960687.614,1797960693.997,ok,raft,raft,ok
+8,n4,N. California,1161,1696,n3,Sao Paulo,1797960707.714,1797960713.93,ok,raft,raft,ok
+9,n3,Sao Paulo,1291,1701,n4,N. California,1797960727.66,1797960733.921,ok,raft,raft,ok
+0,n1,Tokyo,312,2804,n5,Sydney,1797960948.285,1797960954.575,ok,dynatune,dynatune,ok
+1,n5,Sydney,397,1113,n2,London,1797960968.307,1797960974.582,ok,dynatune,dynatune,ok
+2,n2,London,379,1488,n5,Sydney,1797960988.373,1797960994.656,ok,dynatune,dynatune,ok
+3,n5,Sydney,280,1150,n3,Sao Paulo,1797961008.391,1797961014.662,ok,dynatune,dynatune,ok
+4,n3,Sao Paulo,311,978,n2,London,1797961028.354,1797961034.66,ok,dynatune,dynatune,ok
+5,n2,London,373,795,n4,N. California,1797961048.352,1797961054.781,ok,dynatune,dynatune,ok
+6,n4,N. California,254,1665,n2,London,1797961068.569,1797961074.882,ok,dynatune,dynatune,ok
+7,n2,London,347,786,n1,Tokyo,1797961088.601,1797961094.889,ok,dynatune,dynatune,ok
+8,n1,Tokyo,244,1000,n2,London,1797961108.695,1797961114.964,ok,dynatune,dynatune,ok
+9,n2,London,291,1763,n1,Tokyo,1797961128.698,1797961134.959,ok,dynatune,dynatune,ok

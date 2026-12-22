@@ -1,0 +1,11 @@
+run,leader,leader_region,detection_ms,ots_ms,new_leader,new_leader_region,t0_host,t_unpause_host,status
+0,n4,N. California,1505,3451,n1,Tokyo,1797960547.097,1797960553.382,ok
+1,n1,Tokyo,1316,2798,n3,Sao Paulo,1797960567.081,1797960573.319,ok
+2,n3,Sao Paulo,1304,1593,n4,N. California,1797960587.087,1797960593.342,ok
+3,n4,N. California,1128,1661,n3,Sao Paulo,1797960607.066,1797960613.302,ok
+4,n3,Sao Paulo,1083,1815,n1,Tokyo,1797960627.006,1797960633.325,ok
+5,n1,Tokyo,1048,2261,n5,Sydney,1797960647.538,1797960653.808,ok
+6,n5,Sydney,1348,1733,n3,Sao Paulo,1797960667.641,1797960673.894,ok
+7,n3,Sao Paulo,1269,1562,n4,N. California,1797960687.614,1797960693.997,ok
+8,n4,N. California,1161,1696,n3,Sao Paulo,1797960707.714,1797960713.93,ok
+9,n3,Sao Paulo,1291,1701,n4,N. California,1797960727.66,1797960733.921,ok

@@ -1,0 +1,11 @@
+a,region_a,b,region_b,target_rtt_ms,ping_avg_ms,ping_min_ms,ping_max_ms,diff_ms,tolerance_ms,ok
+n1,Tokyo,n2,London,213.9,214.644,214.137,216.562,0.74,10.7,True
+n1,Tokyo,n3,Sao Paulo,259.9,260.528,260.06,263.857,0.63,12.99,True
+n1,Tokyo,n4,N. California,108.8,109.554,108.94,112.141,0.75,5.44,True
+n1,Tokyo,n5,Sydney,107.6,108.239,107.825,111.003,0.64,5.38,True
+n2,London,n3,Sao Paulo,187.0,187.728,187.153,189.626,0.73,9.35,True
+n2,London,n4,N. California,147.3,148.156,147.522,152.368,0.86,7.37,True
+n2,London,n5,Sydney,265.9,266.168,261.088,267.538,0.27,13.29,True
+n3,Sao Paulo,n4,N. California,173.3,173.973,173.49,174.393,0.67,8.67,True
+n3,Sao Paulo,n5,Sydney,310.9,311.442,311.17,311.954,0.54,15.54,True
+n4,N. California,n5,Sydney,138.5,139.136,138.648,139.646,0.64,6.93,True
