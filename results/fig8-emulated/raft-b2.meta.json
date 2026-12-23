@@ -1,0 +1,51 @@
+{
+ "method": "raft",
+ "runs_requested": 100,
+ "image": "dynatune:phase4",
+ "log_level": "info",
+ "regions": {
+  "n1": [
+   "Tokyo",
+   "ap-northeast-1"
+  ],
+  "n2": [
+   "London",
+   "eu-west-2"
+  ],
+  "n3": [
+   "Sao Paulo",
+   "sa-east-1"
+  ],
+  "n4": [
+   "N. California",
+   "us-west-1"
+  ],
+  "n5": [
+   "Sydney",
+   "ap-southeast-2"
+  ]
+ },
+ "rtt_matrix_ms": {
+  "n1-n2": 213.9,
+  "n1-n3": 259.9,
+  "n1-n4": 108.8,
+  "n1-n5": 107.6,
+  "n2-n3": 187.0,
+  "n2-n4": 147.3,
+  "n2-n5": 265.9,
+  "n3-n4": 173.3,
+  "n3-n5": 310.9,
+  "n4-n5": 138.5
+ },
+ "rtt_source": "cloudping.co p50 1D, fetched 2026-12-22 12:12 GMT, mean of both directions (TCP connect time)",
+ "warmup_s": 30,
+ "observation_s": 6,
+ "pre_trial_s": 3,
+ "post_trial_s": 8,
+ "aborted": null,
+ "clock_log_t_ref_host": 1797969425.8364623,
+ "ping_ok_attempt1": true,
+ "tcp_metric_within_5pct_of_1.5x": true,
+ "echo_ok_attempt1": true,
+ "finished_utc": "2026-12-22T20:40:31.738766+00:00"
+}

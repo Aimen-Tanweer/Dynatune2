@@ -4,7 +4,8 @@
 # cloudping matrix (harness/geo_delays.py), IP filter so TCP, UDP and ICMP alike; no loss, no jitter.
 # Image dynatune:phase4 (adds ping, curl), --log-level info for both methods (both log lines used below are info level).
 # Steps: fresh cluster -> ping all 10 pairs, stop (exit 3) if any pair is off by more than max(5 %, 5 ms) ->
-# etcd TCP peer RTT from /metrics (reported, not gated) -> 30 s warm-up -> <runs> trials with the Fig 4 method
+# etcd TCP metric cross-check (expected ~1.5 x RTT, reported only) -> UDP + TCP echo check (gate, max(5 %, 5 ms));
+# a failed ping or echo check is retried once, then exit 3 -> 30 s warm-up -> <runs> trials with the Fig 4 method
 # (harness/failover.py, unchanged logic: docker pause the leader, 6 s observation, detection = earliest
 # "is starting a new election" on a follower, OTS end = earliest "became leader at term"; 3 s before and 8 s after
 # each trial). Extra columns: leader region, new leader and region, trial start/end host time (for the clock check).
@@ -15,6 +16,7 @@ import subprocess, threading, json, time, sys, os, csv, re, datetime, ctypes, sh
 sys.path.insert(0, os.path.dirname(__file__))
 import geo_delays
 N = 5; names = [f"n{i}" for i in range(1, N + 1)]; IMAGE = "dynatune:phase4"; WARMUP_S = 30
+CHECK_TCP_UDP = os.environ.get("DT_SKIP_TCP_UDP") != "1"   # TCP + UDP delay checks before the trials (added for the full runs)
 ERR_PATH = ""
 
 class SYSTEM_POWER_STATUS(ctypes.Structure):
@@ -93,24 +95,93 @@ def ping_pairs(base):
     with open(base + ".ping.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(["a", "region_a", "b", "region_b", "target_rtt_ms", "ping_avg_ms", "ping_min_ms", "ping_max_ms", "diff_ms", "tolerance_ms", "ok"]); w.writerows(rows)
     return ok_all, rows
-def tcp_peer_rtt(base):
-    """etcd_network_peer_round_trip_time_seconds (rafthttp prober over TCP/HTTP): mean = sum/count per directed pair."""
-    ids = {}
-    out = sh("docker exec n1 etcdctl --endpoints http://172.30.0.11:2379 member list -w json")
-    try: ids = {format(mb["ID"], "x"): mb["name"] for mb in json.loads(out)["members"]}
-    except Exception as e: log_error(f"member list: {e!r}")
-    rows = []
+def scrape_peer_rtt(ids):
+    """{(from, to): (sum_s, count)} of etcd_network_peer_round_trip_time_seconds from every node's /metrics."""
+    out = {}
     for a in names:
         txt = sh(f"docker exec {a} curl -s http://127.0.0.1:2379/metrics")
         s, c = {}, {}
         for line in txt.splitlines():
             mm = re.match(r'etcd_network_peer_round_trip_time_seconds_(sum|count)\{To="([0-9a-f]+)"\} ([\d.e+-]+)', line)
             if mm: (s if mm.group(1) == "sum" else c)[mm.group(2)] = float(mm.group(3))
-        for pid, cnt in c.items():
-            if cnt > 0: rows.append([a, ids.get(pid, pid), int(cnt), round(1000 * s[pid] / cnt, 1)])
+        for pid, cnt in c.items(): out[(a, ids.get(pid, pid))] = (s.get(pid, 0.0), cnt)
+    return out
+TCP_FIRST_S, TCP_SPAN_S = 160, 95
+def tcp_check(base, t_up):
+    """TCP RTT from the rafthttp prober (HTTP over the peer TCP connections, probe every 4 s). The metric records a
+    smoothed RTT (SRTT = 0.875 SRTT + 0.125 RTT, starting at 0) every 30 s, so read it at TCP_FIRST_S after cluster
+    start (~40 probes, start-up bias < 1 %) and TCP_SPAN_S later, and use the difference: the mean of the SRTT values
+    recorded in between. Cross-check only (not a gate, rule of 2026-12-22, deviation 21): etcd's two probers feed this
+    metric and the stream prober opens a new TCP connection per probe (keep-alive off), so it is expected at about
+    1.5 x the pair RTT; a pair is flagged if it is off that by more than 5 %. The TCP gate is the echo test below."""
+    ids = {}
+    out = sh("docker exec n1 etcdctl --endpoints http://172.30.0.11:2379 member list -w json")
+    try: ids = {format(mb["ID"], "x"): mb["name"] for mb in json.loads(out)["members"]}
+    except Exception as e: log_error(f"member list: {e!r}")
+    wait = TCP_FIRST_S - (time.time() - t_up)
+    if wait > 0 and not sleep_while_online(wait): raise KeyboardInterrupt("power")
+    a = scrape_peer_rtt(ids)
+    if not sleep_while_online(TCP_SPAN_S): raise KeyboardInterrupt("power")
+    b = scrape_peer_rtt(ids); m = geo_delays.rtt_matrix(); rows = []; ok_all = True
+    for k in sorted(b):
+        (s1, c1), (s0, c0) = b[k], a.get(k, (0.0, 0))
+        meas = round(1000 * (s1 - s0) / (c1 - c0), 1) if c1 > c0 else None
+        target = m.get(k); expect = 1.5 * target if target else None; tol = 0.05 * expect if expect else None
+        ok = meas is not None and expect is not None and abs(meas - expect) <= tol; ok_all &= ok
+        rows.append([k[0], k[1], target, int(c1 - c0), meas, round(expect, 1) if expect else "", round(meas / target, 3) if meas and target else "", ok])
+    ok_all &= len(rows) == 20
     with open(base + ".tcp_rtt.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f); w.writerow(["from", "to", "probes", "mean_rtt_ms"]); w.writerows(rows)
-    return rows
+        w = csv.writer(f); w.writerow(["from", "to", "target_rtt_ms", "srtt_samples", "srtt_mean_ms", "expected_1.5x_ms", "ratio_to_target", "within_5pct_of_expected"]); w.writerows(rows)
+    return ok_all, rows
+
+UDP_ECHO_SERVER = r'''import socket,threading
+def tcp():
+    l=socket.socket(); l.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); l.bind(('0.0.0.0',9998)); l.listen(8)
+    while True:
+        c,_=l.accept(); c.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
+        threading.Thread(target=lambda c=c:[c.sendall(d) for d in iter(lambda:c.recv(64),b'')],daemon=True).start()
+threading.Thread(target=tcp,daemon=True).start()
+s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.bind(('0.0.0.0',9999))
+while True:
+    d,a=s.recvfrom(2048); s.sendto(d,a)
+'''
+TCP_ECHO_CLIENT = r'''import socket,sys,time,json,statistics
+c=socket.create_connection((sys.argv[1],9998),timeout=5); c.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
+r=[]
+for i in range(20):    # established connection: one RTT per exchange (the handshake is not timed)
+    t=time.perf_counter(); c.sendall(b'%07d\n' % i); d=b''
+    while len(d)<8: d+=c.recv(64)
+    r.append((time.perf_counter()-t)*1000); time.sleep(0.1)
+print(json.dumps({'n':len(r),'median':statistics.median(r),'mean':statistics.mean(r),'min':min(r)}))
+'''
+UDP_ECHO_CLIENT = ("import socket,sys,time,json,statistics\ns=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);s.settimeout(2)\nr=[]\n"
+                   "for i in range(20):\n t=time.perf_counter();s.sendto(str(i).encode(),(sys.argv[1],9999))\n"
+                   " try:\n  d,_=s.recvfrom(2048);r.append((time.perf_counter()-t)*1000)\n except socket.timeout: pass\n time.sleep(0.1)\n"
+                   "print(json.dumps({'n':len(r),'median':statistics.median(r) if r else None,'mean':statistics.mean(r) if r else None,'min':min(r) if r else None}))")
+def udp_check(base):
+    """UDP echo through each node's own qdisc: python:3.11-slim sidecars share the node's network namespace (not its
+    cgroup, not etcd's process). Echo server on every node, client sends 20 datagrams per pair. Tolerance as ping."""
+    env = dict(os.environ, MSYS_NO_PATHCONV="1"); m = geo_delays.rtt_matrix(); rows = []; ok_all = True
+    try:
+        for n in names:
+            subprocess.run(["docker", "run", "-d", "--rm", "--name", f"dt-udpecho-{n}", "--net", f"container:{n}", "python:3.11-slim",
+                            "python", "-c", UDP_ECHO_SERVER], capture_output=True, text=True, env=env)
+        time.sleep(2)
+        for proto, client in (("udp", UDP_ECHO_CLIENT), ("tcp", TCP_ECHO_CLIENT)):
+            for a, b in itertools.combinations(names, 2):
+                r = subprocess.run(["docker", "run", "--rm", "--net", f"container:{a}", "python:3.11-slim", "python", "-c", client, geo_delays.ip(b)],
+                                   capture_output=True, text=True, env=env)
+                try: res = json.loads(r.stdout.strip().splitlines()[-1])
+                except Exception: res = {"n": 0, "median": None, "mean": None, "min": None}; log_error(f"{proto} echo {a}-{b}: {r.stdout!r} {r.stderr.strip()[:300]!r}")
+                target = m[(a, b)]; tol = max(0.05 * target, 5.0)
+                ok = res["n"] >= 18 and res["median"] is not None and abs(res["median"] - target) <= tol; ok_all &= ok
+                rows.append([proto, a, b, target, res["n"], *(round(res[k], 2) if res[k] is not None else "" for k in ("median", "mean", "min")),
+                             round(res["median"] - target, 2) if res["median"] is not None else "", round(tol, 2), ok])
+    finally:
+        for n in names: subprocess.run(["docker", "rm", "-f", f"dt-udpecho-{n}"], capture_output=True)
+    with open(base + ".echo_rtt.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f); w.writerow(["proto", "a", "b", "target_rtt_ms", "replies_of_20", "median_ms", "mean_ms", "min_ms", "diff_ms", "tolerance_ms", "ok"]); w.writerows(rows)
+    return ok_all, rows
 
 # ---- VM clock vs Windows clock for the whole run (as loss_sweep.py) ----
 CLOCK_NAME = "dt-clocklog"
@@ -165,18 +236,36 @@ def main():
     try:
         cluster("down")
         if cluster("up", method).returncode: raise RuntimeError("cluster_p4.sh up failed")
+        t_up = time.time()
         deadline = time.monotonic() + 60
         while leader() is None:
             if not ac_power_online(): raise KeyboardInterrupt("power")
             if time.monotonic() > deadline: raise RuntimeError("no leader within 60 s of cluster start")
             time.sleep(0.5)
         if not sleep_while_online(10): raise KeyboardInterrupt("power")   # let the rafthttp prober collect TCP RTT samples
-        ok, rows = ping_pairs(base)
-        for r_ in rows: print(f"ping {r_[0]}-{r_[2]} ({r_[1]}-{r_[3]}): target {r_[4]} ms, measured {r_[5]} ms, ok={r_[10]}", flush=True)
-        meta["ping_ok"] = ok; meta["tcp_rtt_rows"] = len(tcp_peer_rtt(base))
+        for attempt in (1, 2):   # a failed pre-trial check is retried once, then the batch stops
+            ok, rows = ping_pairs(base)
+            for r_ in rows: print(f"ping {r_[0]}-{r_[2]} ({r_[1]}-{r_[3]}): target {r_[4]} ms, measured {r_[5]} ms, ok={r_[10]}", flush=True)
+            meta[f"ping_ok_attempt{attempt}"] = ok
+            if ok: break
+            log_error(f"ping check failed (attempt {attempt})")
         if not ok:
-            log_error("ping check failed: at least one pair off by more than max(5 %, 5 ms); stopping before any trial")
+            log_error("ping check failed twice: at least one pair off by more than max(5 %, 5 ms); stopping before any trial")
             print("PING CHECK FAILED; stopping before any trial", flush=True); meta["aborted"] = "ping check"; rc = 3; return rc
+        if CHECK_TCP_UDP:   # before the trials, so they are not disturbed
+            tok, trows = tcp_check(base, t_up)   # cross-check only, never stops the batch
+            for r_ in trows: print(f"tcp metric {r_[0]}->{r_[1]}: target {r_[2]} ms, SRTT mean {r_[4]} ms (expected ~{r_[5]}), within 5 %={r_[7]}", flush=True)
+            meta["tcp_metric_within_5pct_of_1.5x"] = tok
+            if not tok: log_error("NOTE: etcd TCP metric off 1.5 x target by more than 5 % on at least one pair (cross-check only, not a gate)")
+            for attempt in (1, 2):
+                uok, urows = udp_check(base)   # UDP echo and TCP echo (established connection): the TCP/UDP gate
+                for r_ in urows: print(f"{r_[0]} echo {r_[1]}-{r_[2]}: target {r_[3]} ms, median {r_[5]} ms ({r_[4]}/20 replies), ok={r_[10]}", flush=True)
+                meta[f"echo_ok_attempt{attempt}"] = uok
+                if uok: break
+                log_error(f"echo check failed (attempt {attempt})")
+            if not uok:
+                log_error("TCP/UDP echo check failed twice; stopping before any trial")
+                print("TCP/UDP CHECK FAILED; stopping before any trial", flush=True); meta["aborted"] = "tcp/udp echo check"; rc = 3; return rc
         if not sleep_while_online(WARMUP_S): raise KeyboardInterrupt("power")
         for r in range(runs):
             L = None; deadline = time.monotonic() + 60

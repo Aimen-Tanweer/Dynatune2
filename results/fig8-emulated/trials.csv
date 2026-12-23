@@ -1,0 +1,401 @@
+run,leader,leader_region,detection_ms,ots_ms,new_leader,new_leader_region,t0_host,t_unpause_host,status,batch,method,validity
+0,n4,N. California,1100,1686,n5,Sydney,1797964774.571,1797964780.847,ok,raft-b1,raft,ok
+1,n5,Sydney,1134,1439,n4,N. California,1797964794.514,1797964800.787,ok,raft-b1,raft,ok
+2,n4,N. California,1400,3036,n1,Tokyo,1797964814.448,1797964820.68,ok,raft-b1,raft,ok
+3,n1,Tokyo,1554,1970,n4,N. California,1797964834.509,1797964840.845,ok,raft-b1,raft,ok
+4,n4,N. California,1219,1657,n2,London,1797964854.523,1797964860.779,ok,raft-b1,raft,ok
+5,n2,London,1131,1530,n1,Tokyo,1797964874.533,1797964880.871,ok,raft-b1,raft,ok
+6,n1,Tokyo,1323,1703,n3,Sao Paulo,1797964894.838,1797964901.148,ok,raft-b1,raft,ok
+7,n3,Sao Paulo,1469,1751,n4,N. California,1797964914.864,1797964921.152,ok,raft-b1,raft,ok
+8,n4,N. California,985,1423,n2,London,1797964934.949,1797964941.197,ok,raft-b1,raft,ok
+9,n2,London,1208,1508,n1,Tokyo,1797964955.044,1797964961.295,ok,raft-b1,raft,ok
+10,n1,Tokyo,1285,1669,n3,Sao Paulo,1797964975.164,1797964981.415,ok,raft-b1,raft,ok
+11,n3,Sao Paulo,1208,1433,n1,Tokyo,1797964995.117,1797965001.443,ok,raft-b1,raft,ok
+12,n1,Tokyo,1146,1527,n2,London,1797965015.278,1797965021.52,ok,raft-b1,raft,ok
+13,n2,London,1065,3167,n1,Tokyo,1797965035.377,1797965041.636,ok,raft-b1,raft,ok
+14,n1,Tokyo,1126,1461,n4,N. California,1797965055.393,1797965061.67,ok,raft-b1,raft,ok
+15,n4,N. California,1115,1606,n2,London,1797965075.401,1797965081.718,ok,raft-b1,raft,ok
+16,n2,London,1460,1744,n4,N. California,1797965095.453,1797965101.689,ok,raft-b1,raft,ok
+17,n4,N. California,1019,1456,n1,Tokyo,1797965115.492,1797965121.801,ok,raft-b1,raft,ok
+18,n1,Tokyo,1054,1956,n3,Sao Paulo,1797965135.656,1797965141.862,ok,raft-b1,raft,ok
+19,n3,Sao Paulo,1454,1746,n4,N. California,1797965155.652,1797965161.869,ok,raft-b1,raft,ok
+20,n4,N. California,1350,1786,n2,London,1797965175.557,1797965181.926,ok,raft-b1,raft,ok
+21,n2,London,1188,1414,n1,Tokyo,1797965195.813,1797965202.039,ok,raft-b1,raft,ok
+22,n1,Tokyo,998,2903,n3,Sao Paulo,1797965215.802,1797965222.023,ok,raft-b1,raft,ok
+23,n3,Sao Paulo,1403,1688,n4,N. California,1797965235.797,1797965242.004,ok,raft-b1,raft,ok
+24,n4,N. California,1414,1848,n1,Tokyo,1797965255.782,1797965261.996,ok,raft-b1,raft,ok
+25,n1,Tokyo,1060,1602,n5,Sydney,1797965275.651,1797965281.883,ok,raft-b1,raft,ok
+26,n5,Sydney,1014,2696,n2,London,1797965295.679,1797965301.924,ok,raft-b1,raft,ok
+27,n2,London,1648,2981,n1,Tokyo,1797965315.64,1797965321.907,ok,raft-b1,raft,ok
+28,n1,Tokyo,1387,1689,n4,N. California,1797965335.702,1797965341.952,ok,raft-b1,raft,ok
+29,n4,N. California,1483,1915,n1,Tokyo,1797965355.705,1797965361.937,ok,raft-b1,raft,ok
+30,n1,Tokyo,1169,1552,n2,London,1797965375.814,1797965382.036,ok,raft-b1,raft,ok
+31,n2,London,1187,1409,n1,Tokyo,1797965395.791,1797965402.131,ok,raft-b1,raft,ok
+32,n1,Tokyo,1149,1535,n3,Sao Paulo,1797965416.052,1797965422.296,ok,raft-b1,raft,ok
+33,n3,Sao Paulo,1382,1817,n2,London,1797965435.994,1797965442.278,ok,raft-b1,raft,ok
+34,n2,London,1193,1480,n4,N. California,1797965456.079,1797965462.31,ok,raft-b1,raft,ok
+35,n4,N. California,1152,1689,n5,Sydney,1797965476.037,1797965482.295,ok,raft-b1,raft,ok
+36,n5,Sydney,1057,2664,n4,N. California,1797965496.01,1797965502.249,ok,raft-b1,raft,ok
+37,n4,N. California,1022,2842,n2,London,1797965515.96,1797965522.18,ok,raft-b1,raft,ok
+38,n2,London,1223,3222,n1,Tokyo,1797965535.964,1797965542.266,ok,raft-b1,raft,ok
+39,n1,Tokyo,1404,1950,n5,Sydney,1797965555.975,1797965562.22,ok,raft-b1,raft,ok
+40,n5,Sydney,1216,1549,n4,N. California,1797965576.043,1797965582.31,ok,raft-b1,raft,ok
+41,n4,N. California,1023,1461,n1,Tokyo,1797965596.034,1797965602.322,ok,raft-b1,raft,ok
+42,n1,Tokyo,1413,3298,n2,London,1797965616.043,1797965622.32,ok,raft-b1,raft,ok
+43,n2,London,1360,1742,n5,Sydney,1797965636.115,1797965642.459,ok,raft-b1,raft,ok
+44,n5,Sydney,1330,1705,n3,Sao Paulo,1797965656.245,1797965662.536,ok,raft-b1,raft,ok
+45,n3,Sao Paulo,1056,1279,n1,Tokyo,1797965676.289,1797965682.511,ok,raft-b1,raft,ok
+46,n1,Tokyo,1174,1554,n2,London,1797965696.272,1797965702.577,ok,raft-b1,raft,ok
+47,n2,London,1246,1532,n4,N. California,1797965716.299,1797965722.577,ok,raft-b1,raft,ok
+48,n4,N. California,983,1420,n1,Tokyo,1797965736.258,1797965742.487,ok,raft-b1,raft,ok
+49,n1,Tokyo,1461,3231,n2,London,1797965756.194,1797965762.457,ok,raft-b1,raft,ok
+50,n2,London,1279,1805,n3,Sao Paulo,1797965776.182,1797965782.435,ok,raft-b1,raft,ok
+51,n3,Sao Paulo,1226,2931,n5,Sydney,1797965796.307,1797965802.531,ok,raft-b1,raft,ok
+52,n5,Sydney,1141,2927,n2,London,1797965816.291,1797965822.595,ok,raft-b1,raft,ok
+53,n2,London,1342,1566,n1,Tokyo,1797965836.385,1797965842.7,ok,raft-b1,raft,ok
+54,n1,Tokyo,1111,1650,n5,Sydney,1797965856.435,1797965862.649,ok,raft-b1,raft,ok
+55,n5,Sydney,1199,1639,n1,Tokyo,1797965876.426,1797965882.673,ok,raft-b1,raft,ok
+56,n1,Tokyo,1058,1593,n5,Sydney,1797965896.385,1797965902.642,ok,raft-b1,raft,ok
+57,n5,Sydney,1456,1836,n3,Sao Paulo,1797965916.39,1797965922.639,ok,raft-b1,raft,ok
+58,n3,Sao Paulo,1115,1339,n1,Tokyo,1797965936.503,1797965942.761,ok,raft-b1,raft,ok
+59,n1,Tokyo,1007,1548,n5,Sydney,1797965956.53,1797965962.759,ok,raft-b1,raft,ok
+60,n5,Sydney,1084,1417,n4,N. California,1797965976.534,1797965982.792,ok,raft-b1,raft,ok
+61,n4,N. California,1014,1449,n1,Tokyo,1797965996.499,1797966002.743,ok,raft-b1,raft,ok
+62,n1,Tokyo,1453,1999,n5,Sydney,1797966016.474,1797966022.779,ok,raft-b1,raft,ok
+63,n5,Sydney,1241,1625,n2,London,1797966036.47,1797966042.676,ok,raft-b1,raft,ok
+64,n2,London,1717,1942,n1,Tokyo,1797966056.39,1797966062.633,ok,raft-b1,raft,ok
+65,n1,Tokyo,1028,1592,n2,London,1797966076.679,1797966082.933,ok,raft-b1,raft,ok
+66,n2,London,1180,1544,n4,N. California,1797966096.648,1797966102.849,ok,raft-b1,raft,ok
+67,n4,N. California,1049,1482,n2,London,1797966116.554,1797966122.833,ok,raft-b1,raft,ok
+68,n2,London,1225,1507,n4,N. California,1797966136.575,1797966142.81,ok,raft-b1,raft,ok
+69,n4,N. California,1303,1748,n1,Tokyo,1797966156.495,1797966162.7,ok,raft-b1,raft,ok
+70,n1,Tokyo,1312,1696,n2,London,1797966176.385,1797966182.602,ok,raft-b1,raft,ok
+71,n2,London,1838,2128,n4,N. California,1797966196.357,1797966202.595,ok,raft-b1,raft,ok
+72,n4,N. California,1248,1734,n2,London,1797966216.447,1797966222.674,ok,raft-b1,raft,ok
+73,n2,London,1268,1560,n4,N. California,1797966236.424,1797966242.706,ok,raft-b1,raft,ok
+74,n4,N. California,1074,1508,n2,London,1797966256.713,1797966263.05,ok,raft-b1,raft,ok
+75,n2,London,1394,1757,n4,N. California,1797966276.816,1797966283.049,ok,raft-b1,raft,ok
+76,n4,N. California,1071,1557,n2,London,1797966296.715,1797966303.004,ok,raft-b1,raft,ok
+77,n2,London,1659,1944,n4,N. California,1797966316.723,1797966322.998,ok,raft-b1,raft,ok
+78,n4,N. California,1155,1590,n1,Tokyo,1797966336.827,1797966343.073,ok,raft-b1,raft,ok
+79,n1,Tokyo,1202,1529,n4,N. California,1797966356.778,1797966363.026,ok,raft-b1,raft,ok
+80,n4,N. California,1116,2920,n5,Sydney,1797966376.861,1797966383.095,ok,raft-b1,raft,ok
+81,n5,Sydney,1032,1464,n1,Tokyo,1797966396.845,1797966403.104,ok,raft-b1,raft,ok
+82,n1,Tokyo,1540,1850,n4,N. California,1797966416.835,1797966423.118,ok,raft-b1,raft,ok
+83,n4,N. California,1026,2868,n5,Sydney,1797966436.962,1797966443.224,ok,raft-b1,raft,ok
+84,n5,Sydney,1263,1649,n2,London,1797966457.008,1797966463.29,ok,raft-b1,raft,ok
+85,n2,London,1012,1615,n5,Sydney,1797966476.958,1797966483.194,ok,raft-b1,raft,ok
+86,n5,Sydney,1263,1745,n1,Tokyo,1797966497.001,1797966503.24,ok,raft-b1,raft,ok
+87,n1,Tokyo,1246,1626,n3,Sao Paulo,1797966516.942,1797966523.245,ok,raft-b1,raft,ok
+88,n3,Sao Paulo,1486,2819,n1,Tokyo,1797966537.076,1797966543.296,ok,raft-b1,raft,ok
+89,n1,Tokyo,1332,3119,n3,Sao Paulo,1797966557.046,1797966563.265,ok,raft-b1,raft,ok
+90,n3,Sao Paulo,1183,1468,n5,Sydney,1797966576.995,1797966583.261,ok,raft-b1,raft,ok
+91,n5,Sydney,1094,1476,n2,London,1797966596.965,1797966603.232,ok,raft-b1,raft,ok
+92,n2,London,1157,1442,n5,Sydney,1797966617.016,1797966623.254,ok,raft-b1,raft,ok
+93,n5,Sydney,1028,1813,n1,Tokyo,1797966637.027,1797966643.289,ok,raft-b1,raft,ok
+94,n1,Tokyo,1229,1616,n2,London,1797966657.123,1797966663.369,ok,raft-b1,raft,ok
+95,n2,London,1555,1954,n1,Tokyo,1797966677.116,1797966683.349,ok,raft-b1,raft,ok
+96,n1,Tokyo,1150,1456,n4,N. California,1797966697.1,1797966703.346,ok,raft-b1,raft,ok
+97,n4,N. California,1454,1934,n1,Tokyo,1797966717.09,1797966723.313,ok,raft-b1,raft,ok
+98,n1,Tokyo,1144,1524,n2,London,1797966737.098,1797966743.383,ok,raft-b1,raft,ok
+99,n2,London,1086,1310,n1,Tokyo,1797966757.154,1797966763.346,ok,raft-b1,raft,ok
+0,n1,Tokyo,1213,1724,n3,Sao Paulo,1797969921.677,1797969928.614,ok,raft-b2,raft,ok
+1,n3,Sao Paulo,1543,5172,n4,N. California,1797969942.925,1797969949.347,ok,raft-b2,raft,ok
+2,n4,N. California,1172,3305,n2,London,1797969963.691,1797969970.008,ok,raft-b2,raft,ok
+3,n2,London,1339,1622,n5,Sydney,1797969983.787,1797969990.069,ok,raft-b2,raft,ok
+4,n5,Sydney,1269,1722,n3,Sao Paulo,1797970004.414,1797970010.718,ok,raft-b2,raft,ok
+5,n3,Sao Paulo,1349,1572,n1,Tokyo,1797970024.764,1797970031.022,ok,raft-b2,raft,ok
+6,n1,Tokyo,1020,1320,n4,N. California,1797970045.182,1797970051.469,ok,raft-b2,raft,ok
+7,n4,N. California,1183,2928,n5,Sydney,1797970065.825,1797970072.211,ok,raft-b2,raft,ok
+8,n5,Sydney,1340,1643,n4,N. California,1797970086.159,1797970092.54,ok,raft-b2,raft,ok
+9,n4,N. California,1355,1894,n5,Sydney,1797970106.457,1797970112.676,ok,raft-b2,raft,ok
+10,n5,Sydney,1473,1773,n4,N. California,1797970126.719,1797970133.05,ok,raft-b2,raft,ok
+11,n4,N. California,1338,1877,n5,Sydney,1797970147.27,1797970153.779,ok,raft-b2,raft,ok
+12,n5,Sydney,1030,1652,n2,London,1797970167.965,1797970174.363,ok,raft-b2,raft,ok
+13,n2,London,1443,1800,n4,N. California,1797970188.242,1797970194.688,ok,raft-b2,raft,ok
+14,n4,N. California,1382,1959,n3,Sao Paulo,1797970208.675,1797970214.901,ok,raft-b2,raft,ok
+15,n3,Sao Paulo,1104,1396,n4,N. California,1797970228.777,1797970235.216,ok,raft-b2,raft,ok
+16,n4,N. California,1120,1890,n5,Sydney,1797970249.176,1797970256.257,ok,raft-b2,raft,ok
+17,n5,Sydney,1248,1654,n2,London,1797970269.98,1797970276.248,ok,raft-b2,raft,ok
+18,n2,London,2012,2397,n5,Sydney,1797970290.28,1797970297.517,ok,raft-b2,raft,ok
+19,n5,Sydney,1351,1732,n2,London,1797970312.97,1797970319.352,ok,raft-b2,raft,ok
+20,n2,London,1103,1559,n1,Tokyo,1797970334.042,1797970340.373,ok,raft-b2,raft,ok
+21,n1,Tokyo,1177,1559,n3,Sao Paulo,1797970355.664,1797970362.134,ok,raft-b2,raft,ok
+22,n3,Sao Paulo,1128,1420,n4,N. California,1797970376.137,1797970382.443,ok,raft-b2,raft,ok
+23,n4,N. California,1217,1759,n5,Sydney,1797970397.762,1797970404.197,ok,raft-b2,raft,ok
+24,n5,Sydney,1302,1684,n2,London,1797970418.322,1797970424.841,ok,raft-b2,raft,ok
+25,n2,London,1337,1722,n5,Sydney,1797970439.239,1797970451.865,ok,raft-b2,raft,ok
+26,n5,Sydney,1208,1651,n1,Tokyo,1797970473.254,1797970479.741,ok,raft-b2,raft,ok
+27,n1,Tokyo,1246,1627,n2,London,1797970494.156,1797970500.608,ok,raft-b2,raft,ok
+28,n2,London,1418,1641,n1,Tokyo,1797970515.742,1797970522.146,ok,raft-b2,raft,ok
+29,n1,Tokyo,1230,1533,n4,N. California,1797970536.72,1797970543.095,ok,raft-b2,raft,ok
+30,n4,N. California,1091,1527,n2,London,1797970557.104,1797970563.393,ok,raft-b2,raft,ok
+31,n2,London,1499,2024,n3,Sao Paulo,1797970577.321,1797970583.678,ok,raft-b2,raft,ok
+32,n3,Sao Paulo,1361,1642,n5,Sydney,1797970597.8,1797970604.114,ok,raft-b2,raft,ok
+33,n5,Sydney,1110,1937,n2,London,1797970618.238,1797970624.706,ok,raft-b2,raft,ok
+34,n2,London,1228,1514,n4,N. California,1797970638.81,1797970645.347,ok,raft-b2,raft,ok
+35,n4,N. California,1197,2945,n3,Sao Paulo,1797970659.515,1797970667.464,ok,raft-b2,raft,ok
+36,n3,Sao Paulo,1221,1556,n1,Tokyo,1797970683.42,1797970690.032,ok,raft-b2,raft,ok
+37,n1,Tokyo,1097,1411,n4,N. California,1797970704.934,1797970711.469,ok,raft-b2,raft,ok
+38,n4,N. California,1046,1484,n1,Tokyo,1797970725.693,1797970732.059,ok,raft-b2,raft,ok
+39,n1,Tokyo,1018,1331,n4,N. California,1797970746.109,1797970752.821,ok,raft-b2,raft,ok
+40,n4,N. California,1174,3674,n1,Tokyo,1797970766.7,1797970792.533,ok,raft-b2,raft,ok
+41,n1,Tokyo,1269,1691,n3,Sao Paulo,1797970806.426,1797970814.186,ok,raft-b2,raft,ok
+42,n3,Sao Paulo,1154,1591,n2,London,1797970841.414,1797970848.081,ok,raft-b2,raft,ok
+43,n2,London,1234,1925,n5,Sydney,1797970861.898,1797970869.412,ok,raft-b2,raft,ok
+44,n5,Sydney,1421,1802,n2,London,1797970883.241,1797970890.064,ok,raft-b2,raft,ok
+45,n2,London,1572,1913,n4,N. California,1797970905.141,1797970911.938,ok,raft-b2,raft,ok
+46,n4,N. California,1040,2705,n2,London,1797970925.787,1797970932.024,ok,raft-b2,raft,ok
+47,n2,London,1145,1471,n5,Sydney,1797970945.835,1797970953.024,ok,raft-b2,raft,ok
+48,n5,Sydney,1351,1703,n4,N. California,1797970966.757,1797970973.513,ok,raft-b2,raft,ok
+49,n4,N. California,1333,1946,n5,Sydney,1797970987.386,1797970993.65,ok,raft-b2,raft,ok
+50,n5,Sydney,1466,2088,n2,London,1797971007.383,1797971014.324,ok,raft-b2,raft,ok
+51,n2,London,1293,1785,n1,Tokyo,1797971028.015,1797971034.509,ok,raft-b2,raft,ok
+52,n1,Tokyo,1233,3224,n4,N. California,1797971048.379,1797971054.867,ok,raft-b2,raft,ok
+53,n4,N. California,1129,1565,n2,London,1797971069.515,1797971075.953,ok,raft-b2,raft,ok
+54,n2,London,1329,1611,n4,N. California,1797971090.362,1797971096.592,ok,raft-b2,raft,ok
+55,n4,N. California,1129,1564,n1,Tokyo,1797971110.37,1797971116.623,ok,raft-b2,raft,ok
+56,n1,Tokyo,1100,1546,n4,N. California,1797971130.488,1797971136.781,ok,raft-b2,raft,ok
+57,n4,N. California,1044,1480,n1,Tokyo,1797971150.547,1797971156.77,ok,raft-b2,raft,ok
+58,n1,Tokyo,1659,1958,n4,N. California,1797971170.425,1797971176.653,ok,raft-b2,raft,ok
+59,n4,N. California,1496,5094,n5,Sydney,1797971190.358,1797971196.6,ok,raft-b2,raft,ok
+60,n5,Sydney,1095,4985,n4,N. California,1797971210.382,1797971221.331,ok,raft-b2,raft,ok
+61,n4,N. California,1239,1677,n2,London,1797971234.987,1797971241.254,ok,raft-b2,raft,ok
+62,n2,London,1037,2645,n4,N. California,1797971255.111,1797971261.327,ok,raft-b2,raft,ok
+63,n4,N. California,1087,1618,n3,Sao Paulo,1797971275.258,1797971281.731,ok,raft-b2,raft,ok
+64,n3,Sao Paulo,1484,1733,n1,Tokyo,1797971296.595,1797971303.28,ok,raft-b2,raft,ok
+65,n1,Tokyo,1229,1531,n4,N. California,1797971318.24,1797971324.559,ok,raft-b2,raft,ok
+66,n4,N. California,1559,2097,n5,Sydney,1797971338.424,1797971344.632,ok,raft-b2,raft,ok
+67,n5,Sydney,1378,1812,n1,Tokyo,1797971358.292,1797971364.494,ok,raft-b2,raft,ok
+68,n1,Tokyo,1229,1639,n4,N. California,1797971378.151,1797971384.379,ok,raft-b2,raft,ok
+69,n4,N. California,1207,1732,n3,Sao Paulo,1797971398.125,1797971404.364,ok,raft-b2,raft,ok
+70,n3,Sao Paulo,1056,1347,n4,N. California,1797971418.103,1797971424.378,ok,raft-b2,raft,ok
+71,n4,N. California,1163,2889,n3,Sao Paulo,1797971438.066,1797971444.377,ok,raft-b2,raft,ok
+72,n3,Sao Paulo,1220,1548,n1,Tokyo,1797971458.141,1797971464.469,ok,raft-b2,raft,ok
+73,n1,Tokyo,1169,1548,n3,Sao Paulo,1797971478.159,1797971484.423,ok,raft-b2,raft,ok
+74,n3,Sao Paulo,1418,1701,n5,Sydney,1797971498.15,1797971504.436,ok,raft-b2,raft,ok
+75,n5,Sydney,1258,1646,n2,London,1797971518.138,1797971524.38,ok,raft-b2,raft,ok
+76,n2,London,1074,1419,n4,N. California,1797971538.146,1797971544.425,ok,raft-b2,raft,ok
+77,n4,N. California,1182,3174,n1,Tokyo,1797971558.112,1797971564.4,ok,raft-b2,raft,ok
+78,n1,Tokyo,1064,1363,n4,N. California,1797971578.08,1797971584.364,ok,raft-b2,raft,ok
+79,n4,N. California,1213,1645,n1,Tokyo,1797971598.037,1797971604.276,ok,raft-b2,raft,ok
+80,n1,Tokyo,1219,1727,n3,Sao Paulo,1797971617.994,1797971624.218,ok,raft-b2,raft,ok
+81,n3,Sao Paulo,1378,1662,n4,N. California,1797971637.958,1797971644.2,ok,raft-b2,raft,ok
+82,n4,N. California,1094,2900,n5,Sydney,1797971657.892,1797971664.104,ok,raft-b2,raft,ok
+83,n5,Sydney,1151,1480,n4,N. California,1797971677.856,1797971684.068,ok,raft-b2,raft,ok
+84,n4,N. California,1274,3157,n5,Sydney,1797971697.731,1797971703.928,ok,raft-b2,raft,ok
+85,n5,Sydney,995,1323,n4,N. California,1797971717.637,1797971723.847,ok,raft-b2,raft,ok
+86,n4,N. California,1178,1611,n2,London,1797971737.6,1797971743.814,ok,raft-b2,raft,ok
+87,n2,London,1729,3248,n4,N. California,1797971757.497,1797971763.701,ok,raft-b2,raft,ok
+88,n4,N. California,1096,1531,n2,London,1797971777.379,1797971783.619,ok,raft-b2,raft,ok
+89,n2,London,1542,1830,n4,N. California,1797971797.386,1797971803.762,ok,raft-b2,raft,ok
+90,n4,N. California,1154,1594,n2,London,1797971818.116,1797971824.614,ok,raft-b2,raft,ok
+91,n2,London,1101,1404,n4,N. California,1797971838.917,1797971845.313,ok,raft-b2,raft,ok
+92,n4,N. California,1225,1658,n1,Tokyo,1797971859.8,1797971868.63,ok,raft-b2,raft,ok
+93,n1,Tokyo,1746,12172,n3,Sao Paulo,1797971882.97,1797971899.353,ok,raft-b2,raft,ok
+94,n3,Sao Paulo,1311,2952,n4,N. California,1797971913.051,1797971919.318,ok,raft-b2,raft,ok
+95,n4,N. California,1441,1876,n1,Tokyo,1797971933.677,1797971940.155,ok,raft-b2,raft,ok
+96,n1,Tokyo,1054,1477,n4,N. California,1797971954.374,1797971960.684,ok,raft-b2,raft,ok
+97,n4,N. California,1242,3116,n1,Tokyo,1797971974.883,1797971981.241,ok,raft-b2,raft,ok
+98,n1,Tokyo,1222,3158,n3,Sao Paulo,1797971995.399,1797972001.77,ok,raft-b2,raft,ok
+99,n3,Sao Paulo,1240,1534,n4,N. California,1797972016.064,1797972022.456,ok,raft-b2,raft,ok
+0,n1,Tokyo,262,994,n2,London,1797967316.861,1797967323.137,ok,dynatune-b1,dynatune,ok
+1,n2,London,319,2251,n4,N. California,1797967336.873,1797967343.165,ok,dynatune-b1,dynatune,ok
+2,n4,N. California,339,1024,n5,Sydney,1797967356.888,1797967363.18,ok,dynatune-b1,dynatune,ok
+3,n5,Sydney,238,958,n2,London,1797967376.971,1797967383.29,ok,dynatune-b1,dynatune,ok
+4,n2,London,274,848,n5,Sydney,1797967397.153,1797967403.401,ok,dynatune-b1,dynatune,ok
+5,n5,Sydney,227,877,n2,London,1797967417.169,1797967423.409,ok,dynatune-b1,dynatune,ok
+6,n2,London,454,1576,n5,Sydney,1797967437.319,1797967443.698,ok,dynatune-b1,dynatune,ok
+7,n5,Sydney,267,839,n2,London,1797967457.459,1797967463.726,ok,dynatune-b1,dynatune,ok
+8,n2,London,252,666,n1,Tokyo,1797967477.528,1797967483.767,ok,dynatune-b1,dynatune,ok
+9,n1,Tokyo,221,965,n2,London,1797967497.531,1797967503.736,ok,dynatune-b1,dynatune,ok
+10,n2,London,296,1414,n5,Sydney,1797967517.528,1797967523.759,ok,dynatune-b1,dynatune,ok
+11,n5,Sydney,274,924,n2,London,1797967537.531,1797967543.748,ok,dynatune-b1,dynatune,ok
+12,n2,London,332,855,n1,Tokyo,1797967557.425,1797967563.741,ok,dynatune-b1,dynatune,ok
+13,n1,Tokyo,297,1012,n2,London,1797967577.676,1797967583.927,ok,dynatune-b1,dynatune,ok
+14,n2,London,375,769,n4,N. California,1797967597.675,1797967603.907,ok,dynatune-b1,dynatune,ok
+15,n4,N. California,264,1005,n2,London,1797967617.771,1797967624.053,ok,dynatune-b1,dynatune,ok
+16,n2,London,267,1447,n5,Sydney,1797967637.848,1797967644.18,ok,dynatune-b1,dynatune,ok
+17,n5,Sydney,263,686,n4,N. California,1797967657.965,1797967664.248,ok,dynatune-b1,dynatune,ok
+18,n4,N. California,303,871,n2,London,1797967678.099,1797967684.362,ok,dynatune-b1,dynatune,ok
+19,n2,London,406,771,n4,N. California,1797967698.065,1797967704.294,ok,dynatune-b1,dynatune,ok
+20,n4,N. California,320,850,n1,Tokyo,1797967718.116,1797967724.388,ok,dynatune-b1,dynatune,ok
+21,n1,Tokyo,215,865,n2,London,1797967738.172,1797967744.417,ok,dynatune-b1,dynatune,ok
+22,n2,London,253,2308,n1,Tokyo,1797967758.083,1797967764.31,ok,dynatune-b1,dynatune,ok
+23,n1,Tokyo,243,955,n2,London,1797967778.128,1797967784.383,ok,dynatune-b1,dynatune,ok
+24,n2,London,376,729,n4,N. California,1797967798.134,1797967804.479,ok,dynatune-b1,dynatune,ok
+25,n4,N. California,310,974,n5,Sydney,1797967818.508,1797967824.837,ok,dynatune-b1,dynatune,ok
+26,n5,Sydney,463,1128,n2,London,1797967839.159,1797967845.637,ok,dynatune-b1,dynatune,ok
+27,n2,London,413,2558,n5,Sydney,1797967859.51,1797967865.983,ok,dynatune-b1,dynatune,ok
+28,n5,Sydney,325,754,n4,N. California,1797967881.058,1797967887.445,ok,dynatune-b1,dynatune,ok
+29,n4,N. California,312,1999,n5,Sydney,1797967901.462,1797967907.745,ok,dynatune-b1,dynatune,ok
+30,n5,Sydney,262,948,n2,London,1797967921.516,1797967927.751,ok,dynatune-b1,dynatune,ok
+31,n2,London,368,976,n1,Tokyo,1797967941.46,1797967947.727,ok,dynatune-b1,dynatune,ok
+32,n1,Tokyo,240,1085,n2,London,1797967961.427,1797967967.755,ok,dynatune-b1,dynatune,ok
+33,n2,London,367,686,n4,N. California,1797967981.522,1797967987.809,ok,dynatune-b1,dynatune,ok
+34,n4,N. California,294,2786,n5,Sydney,1797968001.656,1797968007.897,ok,dynatune-b1,dynatune,ok
+35,n5,Sydney,360,1185,n3,Sao Paulo,1797968021.623,1797968027.882,ok,dynatune-b1,dynatune,ok
+36,n3,Sao Paulo,390,806,n1,Tokyo,1797968041.722,1797968048.034,ok,dynatune-b1,dynatune,ok
+37,n1,Tokyo,197,878,n2,London,1797968061.799,1797968068.014,ok,dynatune-b1,dynatune,ok
+38,n2,London,393,2700,n1,Tokyo,1797968081.751,1797968087.995,ok,dynatune-b1,dynatune,ok
+39,n1,Tokyo,252,647,n4,N. California,1797968101.8,1797968108.05,ok,dynatune-b1,dynatune,ok
+40,n2,London,303,1749,n5,Sydney,1797968121.848,1797968128.085,ok,dynatune-b1,dynatune,ok
+41,n5,Sydney,273,963,n2,London,1797968141.792,1797968148.032,ok,dynatune-b1,dynatune,ok
+42,n2,London,369,2456,n1,Tokyo,1797968162.041,1797968168.271,ok,dynatune-b1,dynatune,ok
+43,n1,Tokyo,232,982,n2,London,1797968182.134,1797968188.379,ok,dynatune-b1,dynatune,ok
+44,n2,London,251,644,n5,Sydney,1797968202.114,1797968208.324,ok,dynatune-b1,dynatune,ok
+45,n5,Sydney,245,1074,n3,Sao Paulo,1797968222.018,1797968228.267,ok,dynatune-b1,dynatune,ok
+46,n3,Sao Paulo,449,912,n1,Tokyo,1797968241.984,1797968248.228,ok,dynatune-b1,dynatune,ok
+47,n1,Tokyo,351,654,n4,N. California,1797968261.921,1797968268.239,ok,dynatune-b1,dynatune,ok
+48,n4,N. California,373,1967,n2,London,1797968282.02,1797968288.3,ok,dynatune-b1,dynatune,ok
+49,n2,London,373,3060,n4,N. California,1797968301.993,1797968308.193,ok,dynatune-b1,dynatune,ok
+50,n1,Tokyo,280,1884,n2,London,1797968321.88,1797968328.146,ok,dynatune-b1,dynatune,ok
+51,n2,London,347,4252,n5,Sydney,1797968341.838,1797968348.039,ok,dynatune-b1,dynatune,ok
+52,n5,Sydney,261,1110,n3,Sao Paulo,1797968361.769,1797968368.016,ok,dynatune-b1,dynatune,ok
+53,n3,Sao Paulo,318,1363,n1,Tokyo,1797968381.745,1797968388.016,ok,dynatune-b1,dynatune,ok
+54,n1,Tokyo,275,696,n4,N. California,1797968401.714,1797968407.969,ok,dynatune-b1,dynatune,ok
+55,n4,N. California,231,2577,n1,Tokyo,1797968421.687,1797968427.961,ok,dynatune-b1,dynatune,ok
+56,n1,Tokyo,248,554,n4,N. California,1797968441.736,1797968447.966,ok,dynatune-b1,dynatune,ok
+57,n4,N. California,225,1001,n2,London,1797968461.703,1797968467.939,ok,dynatune-b1,dynatune,ok
+58,n2,London,284,1625,n5,Sydney,1797968481.679,1797968487.893,ok,dynatune-b1,dynatune,ok
+59,n5,Sydney,302,1020,n2,London,1797968501.602,1797968507.841,ok,dynatune-b1,dynatune,ok
+60,n2,London,437,1282,n1,Tokyo,1797968521.608,1797968527.837,ok,dynatune-b1,dynatune,ok
+61,n1,Tokyo,304,1003,n3,Sao Paulo,1797968541.569,1797968547.822,ok,dynatune-b1,dynatune,ok
+62,n3,Sao Paulo,426,2417,n2,London,1797968561.616,1797968567.874,ok,dynatune-b1,dynatune,ok
+63,n2,London,440,762,n4,N. California,1797968581.66,1797968587.902,ok,dynatune-b1,dynatune,ok
+64,n4,N. California,199,1765,n2,London,1797968601.651,1797968607.863,ok,dynatune-b1,dynatune,ok
+65,n2,London,352,2657,n4,N. California,1797968621.606,1797968627.855,ok,dynatune-b1,dynatune,ok
+66,n4,N. California,238,721,n1,Tokyo,1797968641.678,1797968647.88,ok,dynatune-b1,dynatune,ok
+67,n1,Tokyo,240,931,n2,London,1797968661.641,1797968667.885,ok,dynatune-b1,dynatune,ok
+68,n2,London,398,1674,n1,Tokyo,1797968681.693,1797968687.922,ok,dynatune-b1,dynatune,ok
+69,n1,Tokyo,321,640,n4,N. California,1797968701.768,1797968707.99,ok,dynatune-b1,dynatune,ok
+70,n4,N. California,275,3146,n1,Tokyo,1797968721.77,1797968728.015,ok,dynatune-b1,dynatune,ok
+71,n1,Tokyo,188,1100,n3,Sao Paulo,1797968741.775,1797968748.028,ok,dynatune-b1,dynatune,ok
+72,n3,Sao Paulo,292,606,n4,N. California,1797968761.926,1797968768.146,ok,dynatune-b1,dynatune,ok
+73,n4,N. California,237,1823,n2,London,1797968781.991,1797968788.282,ok,dynatune-b1,dynatune,ok
+74,n2,London,464,956,n1,Tokyo,1797968802.092,1797968808.358,ok,dynatune-b1,dynatune,ok
+75,n1,Tokyo,261,587,n4,N. California,1797968822.06,1797968828.284,ok,dynatune-b1,dynatune,ok
+76,n4,N. California,245,1697,n2,London,1797968842.008,1797968848.248,ok,dynatune-b1,dynatune,ok
+77,n2,London,354,797,n1,Tokyo,1797968862.155,1797968868.417,ok,dynatune-b1,dynatune,ok
+78,n1,Tokyo,297,1110,n3,Sao Paulo,1797968882.162,1797968888.374,ok,dynatune-b1,dynatune,ok
+79,n3,Sao Paulo,285,1176,n1,Tokyo,1797968902.123,1797968908.391,ok,dynatune-b1,dynatune,ok
+80,n1,Tokyo,338,1037,n2,London,1797968922.276,1797968928.614,ok,dynatune-b1,dynatune,ok
+81,n2,London,308,1447,n5,Sydney,1797968942.645,1797968949.173,ok,dynatune-b1,dynatune,ok
+82,n5,Sydney,250,934,n2,London,1797968963.242,1797968969.463,ok,dynatune-b1,dynatune,ok
+83,n2,London,359,846,n1,Tokyo,1797968983.258,1797968989.519,ok,dynatune-b1,dynatune,ok
+84,n1,Tokyo,256,1041,n2,London,1797969003.381,1797969009.671,ok,dynatune-b1,dynatune,ok
+85,n2,London,445,1644,n5,Sydney,1797969023.531,1797969029.826,ok,dynatune-b1,dynatune,ok
+86,n5,Sydney,352,711,n4,N. California,1797969043.581,1797969049.837,ok,dynatune-b1,dynatune,ok
+87,n4,N. California,310,2615,n5,Sydney,1797969063.572,1797969069.862,ok,dynatune-b1,dynatune,ok
+88,n5,Sydney,355,1099,n2,London,1797969083.575,1797969089.885,ok,dynatune-b1,dynatune,ok
+89,n2,London,379,1423,n1,Tokyo,1797969103.756,1797969110.01,ok,dynatune-b1,dynatune,ok
+90,n1,Tokyo,241,965,n2,London,1797969123.732,1797969130.007,ok,dynatune-b1,dynatune,ok
+91,n2,London,310,660,n4,N. California,1797969143.825,1797969150.168,ok,dynatune-b1,dynatune,ok
+92,n4,N. California,316,750,n1,Tokyo,1797969163.981,1797969170.268,ok,dynatune-b1,dynatune,ok
+93,n1,Tokyo,197,846,n5,Sydney,1797969184.026,1797969190.265,ok,dynatune-b1,dynatune,ok
+94,n5,Sydney,389,3185,n4,N. California,1797969204.135,1797969210.363,ok,dynatune-b1,dynatune,ok
+95,n4,N. California,258,3246,n3,Sao Paulo,1797969224.738,1797969231.068,ok,dynatune-b1,dynatune,ok
+96,n3,Sao Paulo,265,997,n1,Tokyo,1797969244.804,1797969251.098,ok,dynatune-b1,dynatune,ok
+97,n1,Tokyo,241,1009,n3,Sao Paulo,1797969264.853,1797969271.145,ok,dynatune-b1,dynatune,ok
+98,n3,Sao Paulo,360,879,n1,Tokyo,1797969284.897,1797969291.142,ok,dynatune-b1,dynatune,ok
+99,n1,Tokyo,289,698,n4,N. California,1797969305.075,1797969311.354,ok,dynatune-b1,dynatune,ok
+0,n3,Sao Paulo,407,827,n4,N. California,1797972619.247,1797972625.564,ok,dynatune-b2,dynatune,ok
+1,n4,N. California,357,1608,n1,Tokyo,1797972639.363,1797972645.756,ok,dynatune-b2,dynatune,ok
+2,n1,Tokyo,317,950,n5,Sydney,1797972659.633,1797972665.935,ok,dynatune-b2,dynatune,ok
+3,n5,Sydney,371,1142,n3,Sao Paulo,1797972679.873,1797972686.185,ok,dynatune-b2,dynatune,ok
+4,n3,Sao Paulo,599,900,n4,N. California,1797972699.975,1797972708.106,ok,dynatune-b2,dynatune,ok
+5,n4,N. California,272,2151,n2,London,1797972722.132,1797972728.425,ok,dynatune-b2,dynatune,ok
+6,n2,London,546,921,n1,Tokyo,1797972742.59,1797972749.083,ok,dynatune-b2,dynatune,ok
+7,n1,Tokyo,281,1829,n2,London,1797972763.704,1797972770.275,ok,dynatune-b2,dynatune,ok
+8,n2,London,326,1147,n5,Sydney,1797972784.655,1797972791.072,ok,dynatune-b2,dynatune,ok
+9,n5,Sydney,301,775,n4,N. California,1797972805.581,1797972812.02,ok,dynatune-b2,dynatune,ok
+10,n4,N. California,307,2072,n2,London,1797972826.353,1797972833.557,ok,dynatune-b2,dynatune,ok
+11,n2,London,364,2360,n5,Sydney,1797972847.278,1797972854.384,ok,dynatune-b2,dynatune,ok
+12,n5,Sydney,260,4963,n3,Sao Paulo,1797972868.171,1797972879.576,ok,dynatune-b2,dynatune,ok
+13,n3,Sao Paulo,1272,5241,n1,Tokyo,1797972894.038,1797972901.636,ok,dynatune-b2,dynatune,ok
+14,n1,Tokyo,352,2707,n5,Sydney,1797972915.636,1797972922.039,ok,dynatune-b2,dynatune,ok
+15,n5,Sydney,290,2481,n2,London,1797972936.354,1797972942.744,ok,dynatune-b2,dynatune,ok
+16,n2,London,316,727,n4,N. California,1797972957.044,1797972963.391,ok,dynatune-b2,dynatune,ok
+17,n4,N. California,390,2876,n1,Tokyo,1797972977.741,1797972984.153,ok,dynatune-b2,dynatune,ok
+18,n1,Tokyo,304,858,n4,N. California,1797972998.338,1797973004.7,ok,dynatune-b2,dynatune,ok
+19,n4,N. California,297,883,n5,Sydney,1797973018.819,1797973025.163,ok,dynatune-b2,dynatune,ok
+20,n5,Sydney,338,1057,n3,Sao Paulo,1797973039.317,1797973046.082,ok,dynatune-b2,dynatune,ok
+21,n2,London,410,1007,n1,Tokyo,1797973060.178,1797973066.737,ok,dynatune-b2,dynatune,ok
+22,n3,Sao Paulo,556,1086,n4,N. California,1797973080.83,1797973087.703,ok,dynatune-b2,dynatune,ok
+23,n4,N. California,319,1806,n5,Sydney,1797973101.818,1797973108.209,ok,dynatune-b2,dynatune,ok
+24,n5,Sydney,330,1126,n2,London,1797973122.451,1797973128.821,ok,dynatune-b2,dynatune,ok
+25,n2,London,286,731,n5,Sydney,1797973142.762,1797973149.032,ok,dynatune-b2,dynatune,ok
+26,n5,Sydney,307,1032,n2,London,1797973163.009,1797973169.278,ok,dynatune-b2,dynatune,ok
+27,n2,London,347,738,n4,N. California,1797973183.115,1797973189.393,ok,dynatune-b2,dynatune,ok
+28,n4,N. California,215,1643,n2,London,1797973203.556,1797973209.824,ok,dynatune-b2,dynatune,ok
+29,n2,London,349,826,n1,Tokyo,1797973223.992,1797973230.297,ok,dynatune-b2,dynatune,ok
+30,n1,Tokyo,231,1054,n3,Sao Paulo,1797973244.221,1797973250.509,ok,dynatune-b2,dynatune,ok
+31,n3,Sao Paulo,420,823,n1,Tokyo,1797973264.531,1797973270.839,ok,dynatune-b2,dynatune,ok
+32,n1,Tokyo,260,896,n2,London,1797973284.735,1797973291.091,ok,dynatune-b2,dynatune,ok
+33,n2,London,457,1472,n5,Sydney,1797973305.42,1797973311.821,ok,dynatune-b2,dynatune,ok
+34,n5,Sydney,304,1236,n2,London,1797973326.223,1797973332.613,ok,dynatune-b2,dynatune,ok
+35,n2,London,366,773,n4,N. California,1797973346.819,1797973353.14,ok,dynatune-b2,dynatune,ok
+36,n4,N. California,303,1655,n1,Tokyo,1797973367.297,1797973373.628,ok,dynatune-b2,dynatune,ok
+37,n1,Tokyo,342,2890,n2,London,1797973387.681,1797973393.992,ok,dynatune-b2,dynatune,ok
+38,n2,London,300,1707,n1,Tokyo,1797973408.132,1797973414.73,ok,dynatune-b2,dynatune,ok
+39,n1,Tokyo,340,1045,n3,Sao Paulo,1797973428.501,1797973434.862,ok,dynatune-b2,dynatune,ok
+40,n3,Sao Paulo,385,858,n1,Tokyo,1797973448.979,1797973455.279,ok,dynatune-b2,dynatune,ok
+41,n1,Tokyo,250,944,n2,London,1797973469.294,1797973475.611,ok,dynatune-b2,dynatune,ok
+42,n2,London,412,859,n4,N. California,1797973489.685,1797973495.997,ok,dynatune-b2,dynatune,ok
+43,n4,N. California,305,952,n5,Sydney,1797973510.082,1797973516.41,ok,dynatune-b2,dynatune,ok
+44,n5,Sydney,273,1151,n3,Sao Paulo,1797973530.529,1797973536.853,ok,dynatune-b2,dynatune,ok
+45,n3,Sao Paulo,482,2924,n4,N. California,1797973550.991,1797973557.549,ok,dynatune-b2,dynatune,ok
+46,n4,N. California,261,3111,n5,Sydney,1797973571.8,1797973579.937,ok,dynatune-b2,dynatune,ok
+47,n5,Sydney,422,1986,n2,London,1797973594.429,1797973602.676,ok,dynatune-b2,dynatune,ok
+48,n2,London,364,709,n4,N. California,1797973616.594,1797973622.866,ok,dynatune-b2,dynatune,ok
+49,n4,N. California,324,3210,n2,London,1797973636.718,1797973642.999,ok,dynatune-b2,dynatune,ok
+50,n2,London,335,776,n4,N. California,1797973657.098,1797973663.427,ok,dynatune-b2,dynatune,ok
+51,n4,N. California,269,834,n2,London,1797973677.413,1797973683.693,ok,dynatune-b2,dynatune,ok
+52,n2,London,374,690,n4,N. California,1797973697.573,1797973703.843,ok,dynatune-b2,dynatune,ok
+53,n4,N. California,268,1581,n2,London,1797973718.157,1797973724.456,ok,dynatune-b2,dynatune,ok
+54,n2,London,291,792,n1,Tokyo,1797973738.49,1797973744.781,ok,dynatune-b2,dynatune,ok
+55,n1,Tokyo,213,2482,n2,London,1797973758.741,1797973765.788,ok,dynatune-b2,dynatune,ok
+56,n2,London,383,1877,n1,Tokyo,1797973779.743,1797973786.042,ok,dynatune-b2,dynatune,ok
+57,n1,Tokyo,225,912,n3,Sao Paulo,1797973800.084,1797973806.358,ok,dynatune-b2,dynatune,ok
+58,n3,Sao Paulo,408,715,n4,N. California,1797973820.364,1797973826.688,ok,dynatune-b2,dynatune,ok
+59,n4,N. California,246,2528,n1,Tokyo,1797973840.588,1797973846.869,ok,dynatune-b2,dynatune,ok
+60,n1,Tokyo,360,689,n4,N. California,1797973861.057,1797973867.371,ok,dynatune-b2,dynatune,ok
+61,n4,N. California,277,841,n2,London,1797973881.335,1797973887.604,ok,dynatune-b2,dynatune,ok
+62,n2,London,385,1538,n5,Sydney,1797973902.028,1797973908.318,ok,dynatune-b2,dynatune,ok
+63,n5,Sydney,242,799,n4,N. California,1797973922.316,1797973928.585,ok,dynatune-b2,dynatune,ok
+64,n4,N. California,239,1581,n1,Tokyo,1797973942.306,1797973948.578,ok,dynatune-b2,dynatune,ok
+65,n1,Tokyo,290,1108,n2,London,1797973962.349,1797973968.595,ok,dynatune-b2,dynatune,ok
+66,n2,London,268,1432,n1,Tokyo,1797973982.364,1797973988.582,ok,dynatune-b2,dynatune,ok
+67,n1,Tokyo,257,930,n5,Sydney,1797974002.36,1797974008.656,ok,dynatune-b2,dynatune,ok
+68,n5,Sydney,332,859,n1,Tokyo,1797974022.428,1797974028.676,ok,dynatune-b2,dynatune,ok
+69,n1,Tokyo,228,1024,n2,London,1797974042.44,1797974048.652,ok,dynatune-b2,dynatune,ok
+70,n2,London,433,752,n4,N. California,1797974062.321,1797974068.594,ok,dynatune-b2,dynatune,ok
+71,n4,N. California,321,1575,n1,Tokyo,1797974082.328,1797974088.558,ok,dynatune-b2,dynatune,ok
+72,n1,Tokyo,265,1762,n2,London,1797974102.345,1797974108.635,ok,dynatune-b2,dynatune,ok
+73,n2,London,276,875,n1,Tokyo,1797974122.364,1797974128.656,ok,dynatune-b2,dynatune,ok
+74,n1,Tokyo,246,663,n4,N. California,1797974142.413,1797974148.644,ok,dynatune-b2,dynatune,ok
+75,n4,N. California,245,1725,n2,London,1797974162.434,1797974168.714,ok,dynatune-b2,dynatune,ok
+76,n2,London,265,746,n1,Tokyo,1797974182.416,1797974188.701,ok,dynatune-b2,dynatune,ok
+77,n1,Tokyo,218,876,n5,Sydney,1797974202.472,1797974208.727,ok,dynatune-b2,dynatune,ok
+78,n5,Sydney,304,1003,n2,London,1797974222.509,1797974228.792,ok,dynatune-b2,dynatune,ok
+79,n2,London,298,825,n1,Tokyo,1797974242.478,1797974248.744,ok,dynatune-b2,dynatune,ok
+80,n1,Tokyo,287,2458,n4,N. California,1797974262.561,1797974268.828,ok,dynatune-b2,dynatune,ok
+81,n4,N. California,292,2652,n2,London,1797974282.684,1797974288.96,ok,dynatune-b2,dynatune,ok
+82,n2,London,407,1361,n1,Tokyo,1797974302.718,1797974309.024,ok,dynatune-b2,dynatune,ok
+83,n1,Tokyo,228,2856,n5,Sydney,1797974322.767,1797974329.027,ok,dynatune-b2,dynatune,ok
+84,n5,Sydney,293,1151,n3,Sao Paulo,1797974342.843,1797974349.129,ok,dynatune-b2,dynatune,ok
+85,n3,Sao Paulo,386,926,n1,Tokyo,1797974362.845,1797974369.08,ok,dynatune-b2,dynatune,ok
+86,n1,Tokyo,208,953,n2,London,1797974382.821,1797974389.052,ok,dynatune-b2,dynatune,ok
+87,n2,London,443,1323,n1,Tokyo,1797974402.81,1797974409.077,ok,dynatune-b2,dynatune,ok
+88,n1,Tokyo,220,2480,n2,London,1797974422.841,1797974429.087,ok,dynatune-b2,dynatune,ok
+89,n2,London,295,1035,n1,Tokyo,1797974442.836,1797974449.129,ok,dynatune-b2,dynatune,ok
+90,n1,Tokyo,285,2713,n4,N. California,1797974462.939,1797974469.188,ok,dynatune-b2,dynatune,ok
+91,n4,N. California,341,2443,n3,Sao Paulo,1797974482.984,1797974489.283,ok,dynatune-b2,dynatune,ok
+92,n3,Sao Paulo,434,1061,n1,Tokyo,1797974503.058,1797974509.308,ok,dynatune-b2,dynatune,ok
+93,n1,Tokyo,291,1170,n3,Sao Paulo,1797974523.127,1797974529.432,ok,dynatune-b2,dynatune,ok
+94,n3,Sao Paulo,328,1441,n5,Sydney,1797974543.185,1797974549.48,ok,dynatune-b2,dynatune,ok
+95,n5,Sydney,280,967,n3,Sao Paulo,1797974563.241,1797974569.498,ok,dynatune-b2,dynatune,ok
+96,n3,Sao Paulo,404,905,n4,N. California,1797974583.211,1797974589.575,ok,dynatune-b2,dynatune,ok
+97,n4,N. California,275,1853,n3,Sao Paulo,1797974603.335,1797974609.596,ok,dynatune-b2,dynatune,ok
+98,n3,Sao Paulo,432,829,n1,Tokyo,1797974623.404,1797974629.623,ok,dynatune-b2,dynatune,ok
+99,n1,Tokyo,302,1699,n3,Sao Paulo,1797974643.386,1797974649.659,ok,dynatune-b2,dynatune,ok

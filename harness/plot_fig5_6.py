@@ -108,7 +108,7 @@ def summarize(cfg, pattern, run):
 
 def plot_fig5():
     fig, ax = plt.subplots(figsize=(7.5, 6))
-    rows_out = []; any_data = False
+    rows_out = []; any_data = False; peaks = {}
     for method, label, color, marker in [("raft", "Raft", BLUE, "^"), ("dynatune", "Dynatune", ORANGE, "o")]:
         p = f"{FIG5}/{method}.csv"
         if not os.path.exists(p): continue
@@ -124,13 +124,29 @@ def plot_fig5():
         lat = [statistics.mean(y for _, y in by[l]) for l in loads]
         poly = list(zip([a - b for a, b in zip(m, s)], lat)) + list(zip([a + b for a, b in zip(m, s)], lat))[::-1]
         ax.add_patch(Polygon(poly, closed=True, color=color, alpha=0.3, lw=1))
-        ax.plot(m, lat, color=color, marker=marker, ms=9, lw=2.5, label=label)
+        ax.plot(m, lat, color=color, lw=2.5)
+        # each point is the mean over the reps that reached that load (a rep stops after 3 steps without a > 2 % gain),
+        # so high-load points can rest on very few reps: label n < 10, hollow marker for n < 5
+        n = [len(by[l]) for l in loads]
+        for a, c, k in zip(m, lat, n):
+            ax.plot(a, c, marker=marker, ms=9, color=color, mfc=color if k >= 5 else "white", mew=2, ls="none")
+            if k < 10: ax.annotate(f"n={k}", (a, c), textcoords="offset points", xytext=(6, 6), fontsize=8, color=color)
+        ax.plot([], [], color=color, marker=marker, ms=9, lw=2.5, label=label)
+        reps = {}
+        for r in read_csv(p):
+            if num(r.get("achieved_rps")) is not None: reps.setdefault(r["rep"], []).append(float(r["achieved_rps"]))
+        peaks[label] = [max(v) for v in reps.values()]
         for l, a, b, c in zip(loads, m, s, lat):
             rows_out.append((method, l, len(by[l]), round(a, 1), round(b, 1), round(c, 1)))
         pk = max(range(len(m)), key=lambda i: m[i])
         print(f"{label}: peak mean throughput {m[pk]:.0f} req/s at offered {loads[pk]} req/s (latency {lat[pk]:.0f} ms)")
     ax.set_xlabel("Average Throughput (req/s)"); ax.set_ylabel("Average Latency (ms)")
-    ax.grid(True, color="#dddddd", lw=0.8); ax.legend(loc="upper right", fontsize=13); ax.autoscale_view()
+    ax.plot([], [], marker="o", ms=9, color="#666666", mfc="white", mew=2, ls="none", label="point from < 5 reps")
+    ax.grid(True, color="#dddddd", lw=0.8); ax.legend(loc="upper right", fontsize=11); ax.autoscale_view()
+    if peaks:
+        txt = "Mean of per-rep peaks (10 reps):\n" + "\n".join(f"{k}: {statistics.mean(v):.0f} ± {statistics.stdev(v):.0f} req/s" for k, v in peaks.items())
+        ax.text(0.02, 0.98, txt, transform=ax.transAxes, va="top", fontsize=9,
+                bbox=dict(boxstyle="round", facecolor="white", edgecolor="#cccccc"))
     fig.tight_layout()
     if any_data:
         for ext in ("png", "pdf"): fig.savefig(f"{FIG5}/fig5.{ext}", dpi=200)
