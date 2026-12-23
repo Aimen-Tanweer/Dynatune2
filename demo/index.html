@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raft vs Dynatune live</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1c1a; --muted: #5c5a55; --line: #d9d6cc;
+    --raft: #2a64c8; --dyna: #d2601a; --leader: #f2b705; --follower: #dfe7f5; --cand: #ff9f43;
+    --paused: #c62828; --ok: #1e7d32; --bad: #c62828; --warn: #b26a00;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 20px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: .6rem 1.2rem; background: var(--ink); color: #fff; }
+  header h1 { margin: 0; font-size: 1.6rem; font-weight: 700; }
+  #msg { flex: 1; font-size: 1rem; opacity: .9; min-width: 12rem; }
+  .pill { padding: .15rem .6rem; border-radius: 1rem; font-size: .85rem; font-weight: 600; background: #444; }
+  .pill.good { background: var(--ok); } .pill.bad { background: var(--bad); }
+  .controls { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; padding: .8rem 1.2rem; }
+  button { font: inherit; font-size: 1.25rem; font-weight: 700; padding: .55rem 1.2rem; border-radius: .5rem; border: 2px solid var(--ink);
+           background: #fff; color: var(--ink); cursor: pointer; }
+  button.big { font-size: 1.5rem; padding: .7rem 1.6rem; }
+  button.fail { background: var(--bad); border-color: var(--bad); color: #fff; }
+  button.rec { background: var(--ok); border-color: var(--ok); color: #fff; }
+  button:disabled { opacity: .35; cursor: not-allowed; }
+  #why { font-size: 1rem; color: var(--muted); max-width: 40rem; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 0 1.2rem; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; padding: .8rem 1rem; border-top: .45rem solid var(--c); }
+  .panel h2 { margin: 0 0 .3rem; font-size: 2rem; color: var(--c); }
+  .tmo { font-size: 1.15rem; margin-bottom: .6rem; min-height: 2.8rem; }
+  .tmo b { font-size: 1.5rem; }
+  .tmo small { display: block; color: var(--muted); font-size: .85rem; }
+  .nodes { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
+  .node { border: 2px solid var(--line); border-radius: .5rem; padding: .4rem .3rem; text-align: center; background: var(--follower); min-height: 6.2rem; }
+  .node .nm { font-size: 1.5rem; font-weight: 800; }
+  .node .rl { font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+  .node .rt { font-size: .9rem; color: var(--muted); }
+  .node.leader { background: var(--leader); border-color: #9a7400; }
+  .node.candidate, .node.pre-candidate { background: var(--cand); }
+  .node.paused { background: repeating-linear-gradient(45deg, #f7d4d4, #f7d4d4 10px, #fbe9e9 10px, #fbe9e9 20px); border-color: var(--paused); }
+  .node.paused .rl { color: var(--paused); }
+  .node.down { background: #ddd; color: #777; }
+  .timer { margin-top: .8rem; padding: .6rem; border-radius: .5rem; background: #f0eee8; text-align: center; min-height: 9.5rem; }
+  .timer .num { font-family: Consolas, "Courier New", monospace; font-size: 4.2rem; font-weight: 800; line-height: 1.1; }
+  .timer .num.running { color: var(--bad); }
+  .timer .cap { font-size: 1.15rem; }
+  .timer .res { font-size: 1.35rem; font-weight: 700; margin-top: .2rem; }
+  .timer .st { font-size: .95rem; color: var(--muted); }
+  .timer .failed { color: var(--bad); font-weight: 800; font-size: 1.3rem; }
+  .ready { margin-top: .5rem; font-size: 1rem; }
+  .ready.ok { color: var(--ok); font-weight: 700; } .ready.no { color: var(--warn); }
+  .kv { margin-top: .4rem; font-size: 1rem; color: var(--muted); min-height: 1.3rem; }
+  .panel.stopped .nodes, .panel.stopped .tmo { opacity: .45; }
+  .banner { display: none; margin: .2rem 0 .5rem; padding: .35rem .6rem; border-radius: .4rem; background: #4a4844; color: #fff; font-size: 1.05rem; font-weight: 600; }
+  .panel.stopped .banner { display: block; }
+  .panel.turn { box-shadow: 0 0 0 4px var(--c); }
+  .kv b { color: var(--ink); }
+  .bottom { display: grid; grid-template-columns: 2.2fr 1fr; gap: 1rem; padding: 1rem 1.2rem 1.5rem; }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: 1rem; }
+  th, td { border: 1px solid var(--line); padding: .25rem .45rem; text-align: right; }
+  th { background: #ecebe5; }
+  td.l, th.l { text-align: left; }
+  tr.avg td { font-weight: 800; background: #f4f2ec; }
+  .bad { color: var(--bad); font-weight: 700; }
+  .ref { background: #fff; border: 2px dashed var(--muted); border-radius: .6rem; padding: .8rem 1rem; }
+  .ref h3 { margin: 0 0 .4rem; font-size: 1.2rem; }
+  .ref table { font-size: 1.05rem; }
+  .ref p { font-size: .85rem; color: var(--muted); margin: .4rem 0 0; }
+  .foot { padding: 0 1.2rem 1rem; font-size: .8rem; color: var(--muted); }
+  .scroll { max-height: 22rem; overflow-y: auto; }
+  @media (max-width: 1100px) { main, .bottom { grid-template-columns: 1fr; } html { font-size: 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Leader failure: Raft vs Dynatune &mdash; live</h1>
+  <span id="msg">connecting&hellip;</span>
+  <span class="pill" id="power">power</span>
+  <span class="pill" id="clock">clock</span>
+</header>
+<div class="controls">
+  <button class="big fail" id="bfail">Fail both leaders</button>
+  <button class="big rec" id="brec">Recover</button>
+  <button id="bwrite">Write course=PDC</button>
+  <button id="bread">Read course</button>
+  <span id="why"></span>
+</div>
+<main id="main"></main>
+<div class="bottom">
+  <div>
+    <h3 style="margin:.2rem 0 .4rem">Live trials (this session) &mdash; final numbers from log timestamps</h3>
+    <div class="scroll"><table id="trials"></table></div>
+  </div>
+  <div class="ref">
+    <h3>Earlier 1000-trial results</h3>
+    <table>
+      <tr><th class="l"></th><th>detection</th><th>out of service</th></tr>
+      <tr><td class="l">Raft</td><td id="ref-raft-d"></td><td id="ref-raft-o"></td></tr>
+      <tr><td class="l">Dynatune</td><td id="ref-dyna-d"></td><td id="ref-dyna-o"></td></tr>
+    </table>
+    <p>Mean over 1000 leader failures per method, same setup (results/fig4). Fixed reference values, not live.</p>
+  </div>
+</div>
+<div class="foot" id="foot"></div>
+<script>
+"use strict";
+const KEYS = ["raft", "dyna"], COLORS = {raft: "var(--raft)", dyna: "var(--dyna)"};
+let S = null, offset = 0, busy = false, pending = false;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const ms = (v) => v == null || v === "" ? "&ndash;" : Math.round(v) + " ms";
+
+function build() {
+  $("main").innerHTML = KEYS.map((k) => `
+    <section class="panel" style="--c:${COLORS[k]}" id="p-${k}">
+      <h2 id="t-${k}"></h2>
+      <div class="banner">STOPPED until its turn &mdash; one cluster runs at a time, so it cannot slow the other one's measurement</div>
+      <div class="tmo" id="tmo-${k}"></div>
+      <div class="nodes" id="nodes-${k}"></div>
+      <div class="timer" id="tm-${k}"></div>
+      <div class="ready" id="rd-${k}"></div>
+      <div class="kv" id="kv-${k}"></div>
+    </section>`).join("");
+}
+build();
+
+async function poll() {
+  try {
+    const r = await fetch("/api/state", {cache: "no-store"});
+    const s = await r.json();
+    offset = s.now - Date.now() / 1000; S = s; render();
+  } catch (e) { $("msg").textContent = "lost connection to the demo server (127.0.0.1) - use: bash demo/demo.sh terminal"; }
+  setTimeout(poll, 250);
+}
+
+function roleOf(n) {
+  if (n.status !== "running" && !n.paused) return ["down", n.status === "exited" ? "stopped" : n.status];
+  if (n.paused) return ["paused", n.is_log_leader ? "paused (leader)" : "paused"];
+  return [n.role || "follower", n.role || "?"];
+}
+
+function render() {
+  const s = S;
+  $("msg").textContent = s.message || s.phase;
+  $("power").textContent = s.ac_power ? "AC power" : "ON BATTERY: trials invalid";
+  $("power").className = "pill " + (s.ac_power ? "good" : "bad");
+  const st = s.clock.steps_10min;
+  $("clock").textContent = s.clock.offset_s == null ? "clock: no samples" :
+    `clock VM-host ${s.clock.offset_s >= 0 ? "+" : ""}${s.clock.offset_s.toFixed(3)} s` + (st.length ? ` | ${st.length} step(s) > 0.4 s` : "");
+  $("clock").className = "pill " + (s.clock.offset_s == null || st.length ? "bad" : "good");
+  for (const k of KEYS) {
+    const c = s.clusters[k];
+    if (!c) { $("p-" + k).style.display = "none"; continue; }
+    $("t-" + k).textContent = c.label + (s.turns && c.active ? "  — its turn" : "");
+    $("p-" + k).className = "panel" + (c.stopped ? " stopped" : "") + (s.turns && c.active ? " turn" : "");
+    if (c.stopped && c.timeout.kind !== "configured") {
+      $("tmo-" + k).innerHTML = `Election timeout now: <b>&ndash;</b><small>cluster stopped; its timeout is shown from its logs while it runs</small>`;
+    } else if (c.timeout.kind === "configured") {
+      $("tmo-" + k).innerHTML = `Election timeout: <b>1000&ndash;2000 ms</b><small>configured range (Et = 1000 ms, randomized in [Et, 2Et)); the Raft binary does not expose its actual value</small>`;
+    } else {
+      const f = c.timeout.followers_ms;
+      $("tmo-" + k).innerHTML = `Election timeout now: <b>${c.timeout.min_follower_ms == null ? "&ndash;" : c.timeout.min_follower_ms + " ms"}</b>` +
+        `<small>lowest follower randomizedElectionTimeout, from the node logs; all followers: ${f.length ? f.join(", ") + " ms" : "none logged yet"}</small>`;
+    }
+    $("nodes-" + k).innerHTML = c.nodes.map((n) => {
+      const [cls, txt] = roleOf(n);
+      const rt = k === "dyna" && n.rt != null && !n.is_log_leader && !n.paused && n.status === "running" ? `${n.rt} ms` : (k === "dyna" ? "&nbsp;" : "");
+      return `<div class="node ${cls}"><div class="nm">${n.name}</div><div class="rl">${esc(txt)}</div>` +
+             `<div class="rt">term ${n.term}</div>${k === "dyna" ? `<div class="rt">${rt}</div>` : ""}</div>`;
+    }).join("");
+    $("rd-" + k).className = "ready " + (c.ready ? "ok" : "no");
+    $("rd-" + k).textContent = c.stopped ? "Stopped (data kept on disk); it starts again on its turn" :
+                               c.ready ? "Healthy: 5/5 nodes agree on leader " + c.leader + (k === "dyna" ? ", timeout adapted" : "")
+                                       : "Not ready: " + c.reasons.join("; ");
+    const kv = s.kv || {}; let t = "";
+    if (kv.write && kv.write[k]) t += `last write ${esc((kv.write[k].t || "").slice(11, 19))} UTC: <b>${kv.write[k].ok ? "OK" : "FAILED"}</b> via ${esc(kv.write[k].via || "")} (${esc(kv.write[k].text)}) `;
+    if (kv.read && kv.read[k]) t += ` &nbsp; read ${esc(kv.read[k].t.slice(11, 19))} UTC: ` + Object.entries(kv.read[k].values).map(([n, v]) => `${n}=<b>${esc(v)}</b>`).join(" ");
+    $("kv-" + k).innerHTML = t;
+  }
+  renderTrials();
+  drawTimers();          // also on every poll: requestAnimationFrame is throttled in hidden or headless tabs
+  if (pending && s.phase !== "idle") pending = false;
+  const ready = s.measure.every((k) => s.clusters[k].ready);
+  const anyPaused = KEYS.some((k) => s.clusters[k] && s.clusters[k].nodes.some((n) => n.paused));
+  const act = s.turns ? s.clusters[s.active].label : "";
+  $("bfail").textContent = s.turns ? `Fail ${act} leader` : "Fail both leaders";
+  $("bfail").disabled = busy || s.phase !== "idle" || !ready;
+  $("brec").disabled = busy || ["measuring", "switching", "starting"].includes(s.phase) || !(s.phase === "result" || anyPaused);
+  $("bwrite").disabled = $("bread").disabled = busy;
+  $("why").textContent =
+    s.phase === "starting" ? `Starting ${act || "the clusters"}: waiting for a leader` + (s.active === "dyna" || !s.turns ? " and Dynatune's adapted timeout." : ".") :
+    s.phase === "switching" ? "Switching clusters: one runs at a time." :
+    s.phase === "idle" && !ready ? "Fail is enabled when the cluster is healthy" + (s.active === "raft" ? "." : " and Dynatune's timeout has adapted.") :
+    s.phase === "result" ? (s.turns ? "The old leader is still paused. Press Recover." : "Old leaders are still paused. Press Recover.") :
+    s.phase === "recovering" ? "Waiting for the old leader to rejoin as a follower" + (s.turns ? ", then the other cluster takes its turn." : " and Dynatune to adapt.") :
+    s.turns && s.phase === "idle" ? `${act}'s turn. After Recover, the other cluster takes its turn.` : "";
+  $("foot").textContent = `run folder demo/${s.run_dir} | mode ${s.mode}` +
+    (s.turns ? "" : " (WARNING: side by side inflated detection times in the load check)") + ` | t0 = host time just before docker pause; detection = first "starting a new election" ` +
+    `in a follower log; out of service = first "became leader" in a follower log; both read back from the logs after a 6 s window.`;
+}
+
+function timerHTML(k) {
+  if (pending && S.phase === "idle" && S.measure.includes(k)) return `<div class="st">checking the leader, then docker pause&hellip;</div><div class="num running">0 ms</div><div class="cap">pausing the leader&hellip;</div>`;
+  if (!S.trial && S.clusters[k].stopped) return `<div class="num">&ndash;</div><div class="cap">waiting for its turn</div>`;
+  const tr = S.trial; const side = tr && tr.sides[k];
+  if (!side) return `<div class="num">&ndash;</div><div class="cap">no failure yet</div>`;
+  const head = `<div class="st">trial ${side.n}: paused ${esc(side.cname)} (was leader)${side.pause_cli_ms != null ? ", docker pause took " + side.pause_cli_ms + " ms" : ""}</div>`;
+  if (side.final) {
+    const ok = side.status === "ok", invalid = String(side.status).startsWith("invalid");
+    if (side.det_ms == null) return head + `<div class="num">&ndash;</div><div class="failed">TRIAL FAILED: ${esc(String(side.status).replace(/^failed:\s*/, ""))}</div>`;
+    return head + `<div class="num">${side.det_ms} ms</div><div class="cap">failure detected (log timestamp)</div>` +
+      `<div class="res">${side.new_leader ? "new leader " + side.new_leader + " &middot; out of service " + side.ots_ms + " ms" : "no new leader"}</div>` +
+      (ok ? `<div class="st">final, read back from the node logs</div>` : `<div class="failed">${invalid ? "INVALID" : "FAILED"}: ${esc(String(side.status).replace(/^(invalid|failed):\s*/, ""))}</div>`);
+  }
+  if (side.live_det_ms != null) {
+    return head + `<div class="num">${side.live_det_ms} ms</div><div class="cap">failure detected (log timestamp)</div>` +
+      `<div class="res">${side.live_new_leader ? "new leader " + side.live_new_leader + " &middot; out of service " + side.live_ots_ms + " ms" : "electing a new leader&hellip;"}</div>` +
+      `<div class="st">live from the log stream; final numbers after the 6 s window</div>`;
+  }
+  if (!side.t0) return head + `<div class="num running">0 ms</div><div class="cap">pausing&hellip;</div>`;
+  const el = Math.max(0, (Date.now() / 1000 + offset - side.t0) * 1000);
+  return head + `<div class="num running">${Math.round(el)} ms</div><div class="cap">no follower has noticed yet&hellip;</div>`;
+}
+function drawTimers() { if (S) for (const k of KEYS) if (S.clusters[k]) $("tm-" + k).innerHTML = timerHTML(k); }
+function tick() { drawTimers(); requestAnimationFrame(tick); }
+requestAnimationFrame(tick);
+
+function renderTrials() {
+  const s = S, by = {};
+  for (const r of s.trials) (by[r.trial] = by[r.trial] || {})[r.side] = r;
+  const keys = KEYS.filter((k) => s.clusters[k]);
+  const cell = (r) => !r ? `<td></td><td></td><td></td><td class="l"></td>` :
+    `<td>${ms(r.detection_ms)}</td><td>${ms(r.ots_ms)}</td><td>${esc(r.old_leader)}&rarr;${esc(r.new_leader || "?")}</td>` +
+    `<td class="l ${r.status === "ok" ? "" : "bad"}">${esc(r.status)}</td>`;
+  let h = `<tr><th rowspan="2">#</th>` + keys.map((k) => `<th colspan="4" style="color:${COLORS[k]}">${s.clusters[k].label}</th>`).join("") + `</tr><tr>` +
+          keys.map(() => `<th>detection</th><th>out of service</th><th>leader</th><th class="l">status</th>`).join("") + `</tr>`;
+  const ids = Object.keys(by).map(Number).sort((a, b) => b - a);
+  const av = s.averages;
+  h += `<tr class="avg"><td>avg</td>` + keys.map((k) => `<td>${ms(av[k].detection_ms)}</td><td>${ms(av[k].ots_ms)}</td><td></td>` +
+       `<td class="l">${av[k].valid} valid of ${av[k].total}</td>`).join("") + `</tr>`;
+  for (const id of ids) h += `<tr><td>${id}</td>` + keys.map((k) => cell(by[id][k])).join("") + `</tr>`;
+  if (!ids.length) h += `<tr><td colspan="${1 + 4 * keys.length}" class="l">no trials yet</td></tr>`;
+  $("trials").innerHTML = h;
+  for (const k of KEYS) { $(`ref-${k}-d`).textContent = s.reference[k].detection_ms + " ms"; $(`ref-${k}-o`).textContent = s.reference[k].ots_ms + " ms"; }
+}
+
+async function act(path) {
+  busy = true; if (S) render();
+  try {
+    const r = await (await fetch(path, {method: "POST"})).json();
+    if (!r.ok && r.error) $("msg").textContent = "Not done: " + r.error;
+  } catch (e) { $("msg").textContent = "request failed: " + e; }
+  busy = false;
+}
+$("bfail").onclick = () => { pending = true; act("/api/fail").then(() => { if (S && S.phase === "idle") pending = false; }); };
+$("brec").onclick = () => act("/api/recover");
+$("bwrite").onclick = () => act("/api/write");
+$("bread").onclick = () => act("/api/read");
+poll();
+</script>
+</body>
+</html>
